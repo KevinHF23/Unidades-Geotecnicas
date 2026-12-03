@@ -146,15 +146,18 @@ Para eliminar cualquier dependencia de archivos externos, caché de bloques o in
 
 ---
 
-## 4. Paleta de Capas y Colores Estándar (PDF y Civil 3D)
+## 4. Evolución de Versiones (v1.0 → v2.0) y Paleta Estándar (PDF y Civil 3D)
 
-| Unidad | Capa Base en Civil 3D | Color Hex | ACI | RGB Decimal (DXF 420) |
-| :--- | :--- | :---: | :---: | :---: |
-| **UG-1** | `UG-1_COBERTURA` | `#6D4C41` | 36 | `7162945` |
-| **UG-2** | `UG-2_SUP_SUELTO` | `#C5B8B2` | 253 | `12957874` |
-| **UG-3** | `UG-3_LIMO_ARENOSO_ML` | `#42A5F5` | 150 | `4367861` |
-| **UG-4** | `UG-4_ARENA_LIMOSA_SM` | `#FFA726` | 30 | `16754470` |
-| **UG-5** | `UG-5_ARENA_LIMPIA_SP` | `#FBC02D` | 50 | `16498733` |
-| **UG-6** | `UG-6_ARCILLA_CL` | `#AB47BC` | 210 | `11225020` |
-| **UG-7** | `UG-7_CALICHE_CEMENTADO` | `#26A69A` | 130 | `2533018` |
-| **UG-8** | `UG-8_BASAMENTO_ROCOSO` | `#455A64` | 250 | `4545124` |
+### Resumen de cambios en `v2.0` (Consolidación a 6 Unidades Geotécnicas)
+1. **Unificación de arenas (`UG-3`):** Las arenas limpias / con pocos finos (`SP`, `SP-SM`, antes `UG-5`) se fusionaron con las arenas limosas y limo-arcillosas (`SM`, `SC-SM`, antes `UG-4`) en una sola unidad arenosa (**`UG-3`**, `n = 145`, `46.5%` del área del perfil longitudinal).
+2. **Integración del suelo superficial suelto (antes `UG-2`):** Sus 31 estratos se reasignaron por litología —los 13 limos sueltos (`ML`) pasaron a **`UG-2`** (subunidad `UG-2a`) y las 18 arenas sueltas (`SM/SP-SM`) pasaron a **`UG-3`** (subunidad `UG-3a`).
+3. **Impacto en el perfil vectorial Civil 3D:** Los cuerpos geológicos disueltos se simplificaron de `92` a **`69` cuerpos** y las líneas de contacto continuas de `197` a **`121` contactos**, manteniendo verificación hermética de **`0.0000 m²`** sobre `45,971.82 m²` (AutoLISP actualizado a **v4.0**).
+
+| Unidad (v2.0) | Equivalencia v1.0 | Capa Base en Civil 3D | Color Hex | ACI | RGB Decimal (DXF 420) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **UG-1** | UG-1 | `UG-1_COBERTURA` | `#6D4C41` | 36 | `7162945` |
+| **UG-2** | UG-3 + ML de UG-2 | `UG-2_LIMO_ARENOSO_ML` | `#42A5F5` | 150 | `4367861` |
+| **UG-3** | UG-4 + UG-5 + Arenas de UG-2 | `UG-3_ARENAS_SM_SP` | `#FFA726` | 30 | `16754470` |
+| **UG-4** | UG-6 | `UG-4_ARCILLA_CL` | `#AB47BC` | 210 | `11225020` |
+| **UG-5** | UG-7 | `UG-5_CALICHE_CEMENTADO` | `#26A69A` | 130 | `2533018` |
+| **UG-6** | UG-8 | `UG-6_BASAMENTO_ROCOSO` | `#455A64` | 250 | `4545124` |

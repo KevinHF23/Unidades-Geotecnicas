@@ -2,25 +2,23 @@
 
 Flujo reproducible de ingeniería geotécnica y ciencia de datos para la **definición de Unidades Geotécnicas (UG)**, **generación de perfiles estratigráficos longitudinales** e **integración vectorial directa en AutoCAD Civil 3D**, aplicado a **417 estratos** de **115 exploraciones** (`103` calicatas `CG` y `12` sondajes de lavado `W`) a lo largo de **9.61 km** (`0+109.23` a `9+722.34`).
 
-> **Versión actual:** `v1.0` (Línea base aprobada de discretización en 8 Unidades Geotécnicas + 18 subunidades).
+> **Versión actual:** `v2.0` (Modelo consolidado en **6 Unidades Geotécnicas** + 16 subunidades; la línea base inicial de 8 UG permanece preservada en la etiqueta Git [`v1.0`](https://github.com/KevinHF23/Unidades-Geotecnicas/releases/tag/v1.0)).
 > Para el detalle paso a paso de toda la metodología y comandos, consultar **[INSTRUCTIVO_PROCESOS_UG_PAITA.md](INSTRUCTIVO_PROCESOS_UG_PAITA.md)** (también disponible en [PDF](outputs/reportes_pdf/INSTRUCTIVO_PROCESOS_UG_PAITA.pdf)).
 
-![Vista previa vectorial del perfil estratigráfico](outputs/civil3d/07_validacion_contactos_vectoriales_CAD.png)
+![Vista previa vectorial del perfil estratigráfico v2.0](outputs/civil3d/07_validacion_contactos_vectoriales_CAD.png)
 
 ---
 
-## Resumen de Unidades Geotécnicas (v1.0)
+## Resumen de Unidades Geotécnicas (v2.0 — Consolidadas)
 
 | Código | Unidad Geotécnica | Estratos (n / %) | Techo–Base Med. (m) | SUCS / Descripción Clave |
 | :--- | :--- | :---: | :---: | :--- |
 | **UG-1** | Cobertura Superficial (Orgánico y Relleno) | 81 (19.4%) | 0.00 – 0.25 | Material orgánico, raíces y rellenos |
-| **UG-2** | Suelo Superficial Suelto | 31 (7.4%) | 0.00 – 0.40 | `SM`/`ML`/`SP-SM` en estado **suelto** (zonas LI y SD) |
-| **UG-3** | Limo Arenoso de Baja Plasticidad a NP | 123 (29.5%) | 1.20 – 3.00 | `ML` (finos 63.5%, LL 24.5%, IP 2.1%), med. denso a muy denso |
-| **UG-4** | Arena Limosa y Limo-Arcillosa | 102 (24.5%) | 1.15 – 3.20 | `SM` (96) + `SC-SM` (6), arena 65.5%, med. densa a muy densa |
-| **UG-5** | Arena Pobremente Graduada Limpia | 25 (6.0%) | 3.10 – 4.90 | `SP`/`SP-SM` (arena 93.2%, 100% NP), horizonte profundo |
-| **UG-6** | Arcilla y Arcilla Limosa de Baja Plasticidad | 5 (1.2%) | 1.50 – 3.40 | `CL`/`CL-ML` (finos 86.7%, IP 6.4%), sector bajo `> 9+809` |
-| **UG-7** | Costra Calcárea / Caliche y Cementados | 23 (5.5%) | Techo 3.70 | Caliche confirmado (14) + rechazo cementado sondajes `W` (9) |
-| **UG-8** | Basamento Rocoso Consolidado | 27 (6.5%) | Techo 4.10 | Arenisca/caliza bioclástica/conglomerado (26) + metamórfica (1) |
+| **UG-2** | Limo Arenoso de Baja Plasticidad a NP | 136 (32.6%) | 0.70 – 2.80 | `ML` (finos 63.6%, LL 24.6%, IP 2.2%); incluye limos superficiales sueltos (`UG-2a`) |
+| **UG-3** | Arenas (Limosa, Limo-Arcillosa y Pobremente Graduada) | 145 (34.8%) | 1.20 – 3.20 | `SM` + `SC-SM` + `SP-SM` + `SP` unificadas (arena 70.1%, 77% NP); incluye arenas sueltas (`UG-3a`) |
+| **UG-4** | Arcilla y Arcilla Limosa de Baja Plasticidad | 5 (1.2%) | 1.50 – 3.40 | `CL`/`CL-ML` (finos 86.7%, IP 6.4%), sector bajo `> 9+809` |
+| **UG-5** | Costra Calcárea / Caliche y Cementados | 23 (5.5%) | Techo 3.70 | Caliche confirmado (14) + rechazo cementado sondajes `W` (9) |
+| **UG-6** | Basamento Rocoso Consolidado | 27 (6.5%) | Techo 4.10 | Arenisca/caliza bioclástica/conglomerado (26) + metamórfica (1) |
 
 ---
 

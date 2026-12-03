@@ -1,21 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-Agrupamiento de Estratos y Definición de Unidades Geotécnicas - Proyecto Paita
-Metodología híbrida:
-  1. Pre-segmentación por criterio geológico-geotécnico a partir de descripción cualitativa
-     (cobertura orgánica/relleno, horizontes cementados/caliche, basamento rocoso y suelos superficiales sueltos).
-  2. Clustering multivariado (Distancia de Gower + Agrupamiento Jerárquico Ward) sobre propiedades
-     índice de laboratorio y estado de campo para suelos naturales competentes.
-  3. Validación estratigráfica, control de calidad (QA) y generación de tablas y gráficos técnicos.
+01_clasificar_ug_paita.py — Versión 2.0 (6 Unidades Geotécnicas Consolidadas)
+Proyecto Paita — Línea de Conducción (417 estratos, 115 exploraciones)
+
+Cambios respecto a v1.0:
+  - Se consolidan todas las arenas (SM, SC-SM, SP-SM y SP) en una sola Unidad Geotécnica: UG-3.
+  - Se elimina UG-02 (Suelo superficial suelto) reasignando sus estratos por litología:
+      * Limos sueltos (ML)             -> UG-2 (Limo Arenoso ML, subunidad UG-2a)
+      * Arenas sueltas (SM / SP-SM)    -> UG-3 (Arenas SM/SC-SM/SP-SM/SP, subunidad UG-3a)
+  - Renumeración secuencial limpia de 6 Unidades Geotécnicas (UG-1 a UG-6):
+      UG-1: Cobertura Superficial (Orgánico y Relleno)
+      UG-2: Limo Arenoso de Baja Plasticidad a No Plástico (ML)
+      UG-3: Arenas — Limosa, Limo-Arcillosa y Pobremente Graduada (SM / SC-SM / SP-SM / SP)
+      UG-4: Arcilla y Arcilla Limosa de Baja Plasticidad (CL / CL-ML)
+      UG-5: Costra Calcárea / Caliche y Horizontes Fuertemente Cementados
+      UG-6: Basamento Rocoso (Roca Sedimentaria Consolidada y Metamórfica Local)
 """
 
 import os
 import re
-import shutil
 import numpy as np
 import pandas as pd
 
-# Enable QGIS DLL resolution on Windows Python 3.8+
 for _dll_dir in [r"C:\Program Files\QGIS 3.30.3\bin", r"C:\Program Files\QGIS 3.30.3\apps\Python39"]:
     if os.path.isdir(_dll_dir) and hasattr(os, 'add_dll_directory'):
         os.add_dll_directory(_dll_dir)
@@ -28,21 +34,20 @@ from scipy.cluster.hierarchy import linkage, fcluster, dendrogram
 from scipy.spatial.distance import squareform
 
 # ---------------------------------------------------------------------------
-# 1. RUTAS
+# 1. RUTAS RELATIVAS AL REPOSITORIO
 # ---------------------------------------------------------------------------
-INPUT_CSV = r"C:\Users\kahilario\.gemini\antigravity\scratch\PROYECTOS\INPUTS\UG\cuadro-maestro-paita.csv"
-OUT_DIR = r"C:\Users\kahilario\.gemini\antigravity\scratch\PROYECTOS\OUTPUTS\UG_PAITA"
-FIG_DIR = os.path.join(OUT_DIR, "figuras")
-ARTIFACT_DIR = r"C:\Users\kahilario\.gemini\antigravity\brain\5a7aefa2-7cc0-4e78-839f-bc2b8a4c0e63"
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_CSV = os.path.join(REPO_DIR, "data", "inputs", "cuadro-maestro-paita.csv")
+TAB_DIR = os.path.join(REPO_DIR, "outputs", "tablas")
+FIG_DIR = os.path.join(REPO_DIR, "outputs", "figuras")
 
+os.makedirs(TAB_DIR, exist_ok=True)
 os.makedirs(FIG_DIR, exist_ok=True)
-os.makedirs(ARTIFACT_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
 # 2. CARGA Y LIMPIEZA
 # ---------------------------------------------------------------------------
-df_raw = pd.read_csv(INPUT_CSV)
-df = df_raw.copy()
+df = pd.read_csv(INPUT_CSV)
 df.columns = [c.strip() for c in df.columns]
 
 num_cols = [
@@ -95,30 +100,23 @@ comp_parsed = df['Descripcion'].apply(parse_compacidad)
 df['Compacidad_Ord'] = [x[0] for x in comp_parsed]
 df['Compacidad_Cat'] = [x[1] for x in comp_parsed]
 df['N_SPT_raw'] = df['Descripcion'].astype(str).str.extract(r'N\s*=\s*([0-9]+|R)', flags=re.IGNORECASE)[0]
-df['N_SPT_num'] = pd.to_numeric(df['N_SPT_raw'], errors='coerce')
 df['IP_0'] = df['IP'].fillna(0.0)
-
 desc_lower = df['Descripcion'].fillna('').str.lower()
-df['Flag_Oxidos'] = desc_lower.str.contains('óxido|oxido|limonita')
-df['Flag_Marino'] = desc_lower.str.contains('marino')
-df['Flag_Conchas'] = desc_lower.str.contains('concha|fósil|fosil|bioclástic|bioclastic')
 
 # ---------------------------------------------------------------------------
-# 4. CONTROL DE CALIDAD (QA) POR FILA
+# 4. CONTROL DE CALIDAD (QA)
 # ---------------------------------------------------------------------------
+soil_sucs = ['ML', 'SM', 'SP-SM', 'SP', 'SC-SM', 'CL-ML', 'CL']
 qa_notes = []
 for idx, r in df.iterrows():
     notes = []
     desc = str(r['Descripcion']) if pd.notna(r['Descripcion']) else ''
     sucs = r['SUCS_clean']
-    # SUCS vs description mismatch
     m = re.findall(r'\((ML|SM|SP-SM|SP|SC-SM|CL-ML|CL|SC|SW)\)', desc.replace(' ', ''))
-    if m and sucs in ['ML', 'SM', 'SP-SM', 'SP', 'SC-SM', 'CL-ML', 'CL'] and m[0] != sucs:
+    if m and sucs in soil_sucs and m[0] != sucs:
         notes.append(f"SUCS lab ({sucs}) difiere de texto ({m[0]})")
-    # Missing description in lab soil
-    if sucs in ['ML', 'SM', 'SP-SM', 'SP', 'SC-SM', 'CL-ML', 'CL'] and desc.strip() == '':
+    if sucs in soil_sucs and desc.strip() == '':
         notes.append("Sin descripción cualitativa")
-    # Specific known depth/density anomalies
     if r['Calicata'] == 'CG-LC-AD-14' and str(r['Muestra']).strip() == 'M3':
         notes.append("Posible error de tipeo en prof. inicio (1.2 m traslapa con M2 2.4-4.2 m)")
     if r['Calicata'] == 'CG-LC-AD-83' and str(r['Muestra']).strip() == 'M2':
@@ -132,16 +130,14 @@ for idx, r in df.iterrows():
     if r['Calicata'] == 'CG-LC-AD-61' and str(r['Muestra']).strip() == 'M3':
         notes.append("Estrato profundo (5-6 m) reportado como suelto")
     if r['Calicata'] == 'CG-LI-AD-74' and str(r['Muestra']).strip() == 'M1':
-        notes.append("Compacidad omitida en texto; asignado a UG-2 por continuidad superficial (0-0.6 m, marrón claro, seco)")
+        notes.append("Compacidad omitida en texto; asignado a subunidad suelta UG-3a por continuidad superficial (0-0.6 m)")
     qa_notes.append('; '.join(notes))
 
 df['Observacion_QA'] = qa_notes
 
 # ---------------------------------------------------------------------------
-# 5. CLUSTERING MULTIVARIADO (GOWER + WARD) EN SUELOS NATURALES CON LAB
+# 5. CLUSTERING GOWER-WARD DE RESPALDO (SUELOS NATURALES, n=285)
 # ---------------------------------------------------------------------------
-soil_sucs = ['ML', 'SM', 'SP-SM', 'SP', 'SC-SM', 'CL-ML', 'CL']
-
 def gower_distance(df_in, num_cols_g, cat_cols_g, weights=None):
     n = len(df_in)
     cols = num_cols_g + cat_cols_g
@@ -183,18 +179,15 @@ def silhouette_from_dist(D, labels):
         same = (labels == c_i)
         same[i] = False
         if same.sum() == 0:
-            s[i] = 0.0
             continue
         a_i = D[i, same].mean()
         b_i = min(D[i, labels == c].mean() for c in uniq if c != c_i)
         s[i] = (b_i - a_i) / max(a_i, b_i) if max(a_i, b_i) > 0 else 0.0
     return s.mean()
 
-# Identify natural lab-tested soils (excluding the 1 Relleno row CG-LI-AD-64 M1)
 mask_nat_soil = df['SUCS_clean'].isin(soil_sucs) & (~desc_lower.str.contains('relleno'))
 soils_nat = df[mask_nat_soil].copy()
 
-# Run Gower + Ward on material properties (granulometry + plasticity + SUCS)
 D_mat = gower_distance(
     soils_nat,
     num_cols_g=['grava', 'finos', 'LL', 'IP_0'],
@@ -202,26 +195,10 @@ D_mat = gower_distance(
     weights={'grava': 0.5, 'finos': 1.5, 'LL': 1.0, 'IP_0': 1.5, 'SUCS_clean': 1.0}
 )
 Z_mat = linkage(squareform(D_mat), method='ward')
+sil_scores = {k: silhouette_from_dist(D_mat, fcluster(Z_mat, t=k, criterion='maxclust')) for k in range(2, 9)}
+df['Cluster_Gower_k3'] = np.nan
+df.loc[mask_nat_soil, 'Cluster_Gower_k3'] = fcluster(Z_mat, t=3, criterion='maxclust')
 
-sil_scores = {}
-for k in range(2, 9):
-    lbl = fcluster(Z_mat, t=k, criterion='maxclust')
-    sil_scores[k] = silhouette_from_dist(D_mat, lbl)
-
-lbl_k5 = fcluster(Z_mat, t=5, criterion='maxclust')
-df['Cluster_Gower_k5'] = np.nan
-df.loc[mask_nat_soil, 'Cluster_Gower_k5'] = lbl_k5
-
-# Map cluster IDs to human labels for verification
-cluster_map = {}
-for cid in sorted(np.unique(lbl_k5)):
-    sub = soils_nat[lbl_k5 == cid]
-    top_sucs = '/'.join(sub['SUCS_clean'].value_counts().index[:2].tolist())
-    cluster_map[cid] = f"C{cid} ({top_sucs}, n={len(sub)})"
-print("Silhouette scores (Gower-Ward material, k=2..8):", {k: round(v, 3) for k, v in sil_scores.items()})
-print("Gower k=5 clusters:", cluster_map)
-
-# Also compute Gower-Ward WITH field state (Compacidad + Densidad Seca) for validation
 D_state = gower_distance(
     soils_nat,
     num_cols_g=['grava', 'finos', 'LL', 'IP_0', 'Compacidad_Ord', 'densidad seca'],
@@ -229,24 +206,23 @@ D_state = gower_distance(
     weights={'grava': 0.5, 'finos': 1.5, 'LL': 1.0, 'IP_0': 1.5, 'SUCS_clean': 1.0, 'Compacidad_Ord': 1.5, 'densidad seca': 0.5}
 )
 Z_state = linkage(squareform(D_state), method='ward')
-sil_state = {k: round(silhouette_from_dist(D_state, fcluster(Z_state, t=k, criterion='maxclust')), 3) for k in range(2, 9)}
-print("Silhouette scores (Gower-Ward material+state, k=2..8):", sil_state)
+sil_state = {k: silhouette_from_dist(D_state, fcluster(Z_state, t=k, criterion='maxclust')) for k in range(2, 9)}
 
 # ---------------------------------------------------------------------------
-# 6. ASIGNACION FINAL DE UNIDADES GEOTECNICAS (UG-1 a UG-8) Y SUBUNIDADES
+# 6. ASIGNACION FINAL v2.0 — 6 UNIDADES GEOTECNICAS (UG-1 a UG-6)
 # ---------------------------------------------------------------------------
+UG_ORDER = ['UG-1', 'UG-2', 'UG-3', 'UG-4', 'UG-5', 'UG-6']
+
 UG_NAMES = {
     'UG-1': 'Cobertura Superficial (Material Orgánico y Relleno)',
-    'UG-2': 'Suelo Superficial Suelto (Limo Arenoso / Arena Limosa Suelta)',
-    'UG-3': 'Limo Arenoso de Baja Plasticidad a No Plástico (ML)',
-    'UG-4': 'Arena Limosa y Arena Limo-Arcillosa (SM / SC-SM)',
-    'UG-5': 'Arena Pobremente Graduada Limpia a Ligeramente Limosa (SP / SP-SM)',
-    'UG-6': 'Arcilla y Arcilla Limosa de Baja Plasticidad (CL / CL-ML)',
-    'UG-7': 'Costra Calcárea / Caliche y Horizontes Fuertemente Cementados',
-    'UG-8': 'Basamento Rocoso (Roca Sedimentaria Consolidada y Roca Metamórfica Local)',
+    'UG-2': 'Limo Arenoso de Baja Plasticidad a No Plástico (ML)',
+    'UG-3': 'Arenas — Limosa, Limo-Arcillosa y Pobremente Graduada (SM / SC-SM / SP-SM / SP)',
+    'UG-4': 'Arcilla y Arcilla Limosa de Baja Plasticidad (CL / CL-ML)',
+    'UG-5': 'Costra Calcárea / Caliche y Horizontes Fuertemente Cementados',
+    'UG-6': 'Basamento Rocoso (Roca Sedimentaria Consolidada y Roca Metamórfica Local)',
 }
 
-def assign_ug(row):
+def assign_ug_v2(row):
     sucs = row['SUCS_clean']
     desc = str(row['Descripcion']).lower() if pd.notna(row['Descripcion']) else ''
     z_ini = row['profundidad incio']
@@ -255,92 +231,86 @@ def assign_ug(row):
 
     # --- UG-1: Cobertura Superficial (Orgánico / Relleno) ---
     if 'relleno' in desc:
-        if 'orgán' in desc or 'organ' in desc:
-            return 'UG-1', 'UG-1b (Relleno / Relleno orgánico)'
         return 'UG-1', 'UG-1b (Relleno / Relleno orgánico)'
     if sucs == 'SIN_SUCS' and ('orgán' in desc or 'organ' in desc or 'órgán' in desc or 'suelo superficial' in desc):
         return 'UG-1', 'UG-1a (Material orgánico / suelo superficial)'
 
-    # --- UG-8 & UG-7: Solo aplican a estratos NO clasificados como suelo de laboratorio (Roca, Caliche, SIN_SUCS) ---
+    # --- UG-5 & UG-6: Solo estratos NO clasificados como suelo de laboratorio ---
     if sucs not in soil_sucs:
         if 'metamorf' in desc:
-            return 'UG-8', 'UG-8b (Roca metamórfica foliada - puntual)'
+            return 'UG-6', 'UG-6b (Roca metamórfica foliada - puntual)'
         if sucs == 'Roca' and ('costra' in desc or 'caliche' in desc):
-            return 'UG-7', 'UG-7a (Costra calcárea / Caliche confirmado)'
+            return 'UG-5', 'UG-5a (Costra calcárea / Caliche confirmado)'
         if sucs == 'Roca' or ('roca' in desc and 'costra' not in desc) or 'arenisca' in desc or 'caliza' in desc or 'conglomerado' in desc:
-            return 'UG-8', 'UG-8a (Roca sedimentaria consolidada: arenisca/caliza/conglomerado)'
+            return 'UG-6', 'UG-6a (Roca sedimentaria consolidada: arenisca/caliza/conglomerado)'
         if sucs == 'Caliche' or 'caliche' in desc or 'costra' in desc or 'costa cálcarea' in desc:
-            return 'UG-7', 'UG-7a (Costra calcárea / Caliche confirmado)'
+            return 'UG-5', 'UG-5a (Costra calcárea / Caliche confirmado)'
         if sucs == 'SIN_SUCS' and ('rechazo' in desc or 'alta resistencia' in desc or 'cementado' in desc or 'ctp' in desc or 'spt' in desc):
-            return 'UG-7', 'UG-7b (Rechazo en horizonte cementado / alta resistencia - sondaje W)'
-        # Caso especial suelo sin lab (CG-LI-AD-67 4.7-5.0 m, descrito SP-SM)
+            return 'UG-5', 'UG-5b (Rechazo en horizonte cementado / alta resistencia - sondaje W)'
+        # Caso especial suelo sin lab (CG-LI-AD-67 4.7-5.0 m, descrito SP-SM -> Arenas UG-3)
         if sucs == 'SIN_SUCS' and 'sp-sm' in desc:
-            return 'UG-5', 'UG-5 (SP / SP-SM - sin ensayo lab)'
+            return 'UG-3', 'UG-3e (Arena limpia a lig. limosa SP / SP-SM)'
 
-    # --- UG-2: Suelo Superficial Suelto (z_ini <= 0.4 m y suelto, + CG-LI-AD-74 M1) ---
-    is_surf_loose = (pd.notna(z_ini) and z_ini <= 0.45 and comp_cat == 'Suelto')
-    is_li74_m1 = (row['Calicata'] == 'CG-LI-AD-74' and str(row['Muestra']).strip() == 'M1')
-    if is_surf_loose or is_li74_m1:
-        if sucs == 'ML':
-            return 'UG-2', 'UG-2a (Limo arenoso superficial suelto - ML)'
-        return 'UG-2', 'UG-2b (Arena limosa superficial suelta - SM / SP-SM)'
+    # Flag superficial suelto (conservado en Subunidad!)
+    is_surf_loose = (pd.notna(z_ini) and z_ini <= 0.45 and comp_cat == 'Suelto') or (
+        row['Calicata'] == 'CG-LI-AD-74' and str(row['Muestra']).strip() == 'M1'
+    )
 
-    # --- UG-6: Arcillas y Arcillas Limosas (CL / CL-ML) ---
+    # --- UG-4: Arcillas y Arcillas Limosas (CL / CL-ML) ---
     if sucs in ['CL', 'CL-ML']:
-        return 'UG-6', f'UG-6 ({sucs} firme a duro/compacto)'
+        return 'UG-4', f'UG-4 ({sucs} firme a duro/compacto)'
 
-    # --- UG-5: Arenas Pobremente Graduadas (SP / SP-SM) ---
-    if sucs in ['SP', 'SP-SM']:
-        if sucs == 'SP':
-            return 'UG-5', 'UG-5a (Arena limpia SP)'
-        return 'UG-5', 'UG-5b (Arena con poco limo SP-SM)'
-
-    # --- UG-3: Limos Arenosos (ML) ---
+    # --- UG-2: Limos Arenosos (ML — incluye ex UG-02 limos sueltos) ---
     if sucs == 'ML':
+        if is_surf_loose:
+            return 'UG-2', 'UG-2a (ML superficial suelto)'
         if pd.notna(comp_ord) and comp_ord >= 2.5:
-            return 'UG-3', 'UG-3b (ML denso a muy denso)'
-        return 'UG-3', 'UG-3a (ML medianamente denso)'
+            return 'UG-2', 'UG-2c (ML denso a muy denso)'
+        return 'UG-2', 'UG-2b (ML medianamente denso)'
 
-    # --- UG-4: Arenas Limosas y Limo-Arcillosas (SM / SC-SM) ---
-    if sucs == 'SC-SM':
-        return 'UG-4', 'UG-4c (Arena limo-arcillosa SC-SM, IP=4)'
-    if sucs == 'SM':
+    # --- UG-3: Todas las Arenas (SM / SC-SM / SP-SM / SP — incluye ex UG-02 arenas sueltas y ex UG-5 SP/SP-SM) ---
+    if sucs in ['SM', 'SC-SM', 'SP-SM', 'SP']:
+        if is_surf_loose:
+            return 'UG-3', 'UG-3a (Arena superficial suelta SM / SP-SM)'
+        if sucs == 'SC-SM':
+            return 'UG-3', 'UG-3d (Arena limo-arcillosa SC-SM, IP=4)'
+        if sucs in ['SP', 'SP-SM']:
+            return 'UG-3', 'UG-3e (Arena limpia a lig. limosa SP / SP-SM)'
         if pd.notna(comp_ord) and comp_ord >= 2.5:
-            return 'UG-4', 'UG-4b (SM denso a muy denso)'
-        return 'UG-4', 'UG-4a (SM medianamente denso)'
+            return 'UG-3', 'UG-3c (Arena limosa SM densa a muy densa)'
+        return 'UG-3', 'UG-3b (Arena limosa SM medianamente densa)'
 
     return 'SIN_ASIGNAR', 'Revisar'
 
-ug_res = df.apply(assign_ug, axis=1)
+ug_res = df.apply(assign_ug_v2, axis=1)
 df['UG'] = [x[0] for x in ug_res]
 df['Nombre_UG'] = df['UG'].map(UG_NAMES)
 df['Subunidad'] = [x[1] for x in ug_res]
 
 assert (df['UG'] == 'SIN_ASIGNAR').sum() == 0, "Existen filas sin asignar!"
-print("\n=== CONTEO FINAL POR UNIDAD GEOTECNICA (Total = 417) ===")
+print("=== CONTEO FINAL v2.0 POR UNIDAD GEOTECNICA (Total = 417) ===")
 print(df['UG'].value_counts().sort_index())
-print("\n=== CONTEO POR SUBUNIDAD ===")
+print("\n=== CONTEO POR SUBUNIDAD v2.0 ===")
 print(df['Subunidad'].value_counts().sort_index())
 
 # ---------------------------------------------------------------------------
-# 7. EXPORTAR TABLAS RESULTADO (CSV UTF-8-SIG PARA EXCEL)
+# 7. EXPORTAR TABLAS CSV (UTF-8-SIG)
 # ---------------------------------------------------------------------------
 out_cols = [
     'Calicata', 'Tipo_Exploracion', 'Zona', 'Muestra',
     'profundidad incio', 'profundidad final', 'Espesor_m',
     'humedad', 'densidad humeda', 'densidad seca',
     'grava', 'arena', 'finos', 'LL', 'LP', 'IP', 'SUCS_clean',
-    'Compacidad_Cat', 'N_SPT_raw', 'Cluster_Gower_k5',
+    'Compacidad_Cat', 'N_SPT_raw', 'Cluster_Gower_k3',
     'UG', 'Nombre_UG', 'Subunidad', 'Observacion_QA', 'Descripcion'
 ]
-df[out_cols].to_csv(os.path.join(OUT_DIR, "cuadro-maestro-paita-con-UG.csv"), index=False, encoding='utf-8-sig')
+df[out_cols].to_csv(os.path.join(TAB_DIR, "cuadro-maestro-paita-con-UG.csv"), index=False, encoding='utf-8-sig')
 
-# Build summary statistics table per UG
 def build_summary(group_col):
     rows = []
     for key, g in df.groupby(group_col):
-        sucs_top = ', '.join([f"{k} ({v})" for k, v in g['SUCS_clean'].value_counts().head(4).items()])
-        comp_top = ', '.join([f"{k} ({v})" for k, v in g['Compacidad_Cat'].value_counts().head(3).items()])
+        sucs_top = ', '.join([f"{k} ({v})" for k, v in g['SUCS_clean'].value_counts().head(5).items()])
+        comp_top = ', '.join([f"{k} ({v})" for k, v in g['Compacidad_Cat'].value_counts().head(4).items()])
         g_cg = g[g['Tipo_Exploracion'] == 'CG']
         g_w = g[g['Tipo_Exploracion'] == 'W']
         rows.append({
@@ -375,62 +345,51 @@ def build_summary(group_col):
 
 res_ug = build_summary('UG')
 res_sub = build_summary('Subunidad')
-res_ug.to_csv(os.path.join(OUT_DIR, "resumen-unidades-geotecnicas.csv"), index=False, encoding='utf-8-sig')
-res_sub.to_csv(os.path.join(OUT_DIR, "resumen-subunidades-geotecnicas.csv"), index=False, encoding='utf-8-sig')
+res_ug.to_csv(os.path.join(TAB_DIR, "resumen-unidades-geotecnicas.csv"), index=False, encoding='utf-8-sig')
+res_sub.to_csv(os.path.join(TAB_DIR, "resumen-subunidades-geotecnicas.csv"), index=False, encoding='utf-8-sig')
 
-print("\n=== TABLA RESUMEN UG ===")
+print("\n=== TABLA RESUMEN UG v2.0 ===")
 print(res_ug[['UG', 'N_Estratos', 'N_Exploraciones', 'Z_Ini_Med_m', 'Z_Fin_Med_m', 'Arena_Media_%', 'Finos_Media_%', 'LL_Media_%', 'IP_Media_%', 'Humedad_CG_Med_%', 'Dens_Seca_Media_gcm3']].to_string(index=False))
 
-# Check UG by Zone
-print("\n=== DISTRIBUCION DE UG POR ZONA (LC, LI, SD) ===")
+print("\n=== DISTRIBUCION DE UG v2.0 POR ZONA ===")
 print(pd.crosstab(df['UG'], df['Zona'], margins=True))
 
-# Check QA count
-print(f"\nTotal filas con observaciones QA: {(df['Observacion_QA'] != '').sum()}")
-
 # ---------------------------------------------------------------------------
-# 8. GRAFICOS DE ALTA CALIDAD (MATPLOTLIB)
+# 8. GRAFICOS GEOTECNICOS v2.0 (6 UNIDADES — MISMOS COLORES LITOLOGICOS)
 # ---------------------------------------------------------------------------
 plt.rcParams['font.family'] = 'DejaVu Sans'
 plt.rcParams['axes.edgecolor'] = '#444444'
 plt.rcParams['axes.linewidth'] = 0.8
 
 UG_COLORS = {
-    'UG-1': '#6D4C41',  # Marrón oscuro (Orgánico/Relleno)
-    'UG-2': '#D7CCC8',  # Beige grisáceo claro (Superficial suelto)
-    'UG-3': '#42A5F5',  # Azul medio (ML Limo arenoso)
-    'UG-4': '#FFA726',  # Naranja ámbar (SM / SC-SM Arena limosa)
-    'UG-5': '#FFEE58',  # Amarillo arena (SP / SP-SM Arena limpia)
-    'UG-6': '#AB47BC',  # Púrpura (CL / CL-ML Arcilla)
-    'UG-7': '#26A69A',  # Verde azulado (Caliche / Costra calcárea)
-    'UG-8': '#455A64',  # Gris pizarra oscuro (Basamento rocoso)
+    'UG-1': '#6D4C41',  # Cobertura (Orgánico / Relleno)
+    'UG-2': '#42A5F5',  # Limo arenoso ML
+    'UG-3': '#FFA726',  # Arenas (SM / SC-SM / SP-SM / SP)
+    'UG-4': '#AB47BC',  # Arcilla / Arcilla limosa CL / CL-ML
+    'UG-5': '#26A69A',  # Caliche / Costra calcárea / Cementado
+    'UG-6': '#455A64',  # Basamento rocoso
 }
 
 UG_SHORT = {
     'UG-1': 'UG-1: Cobertura (Org./Relleno)',
-    'UG-2': 'UG-2: Superficial Suelto',
-    'UG-3': 'UG-3: Limo Arenoso (ML)',
-    'UG-4': 'UG-4: Arena Limosa (SM/SC-SM)',
-    'UG-5': 'UG-5: Arena Limpia (SP/SP-SM)',
-    'UG-6': 'UG-6: Arcilla Limosa (CL/CL-ML)',
-    'UG-7': 'UG-7: Caliche / Cementado',
-    'UG-8': 'UG-8: Basamento Rocoso',
+    'UG-2': 'UG-2: Limo Arenoso (ML)',
+    'UG-3': 'UG-3: Arenas (SM/SC-SM/SP-SM/SP)',
+    'UG-4': 'UG-4: Arcilla Limosa (CL/CL-ML)',
+    'UG-5': 'UG-5: Caliche / Cementado',
+    'UG-6': 'UG-6: Basamento Rocoso',
 }
 
 # --- FIGURA 1: Validación de Clustering (Silhouette + Dendrograma + PCA) ---
 fig = plt.figure(figsize=(15, 5.2), dpi=180)
 gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.35, 1.25], wspace=0.28)
 
-# 1A: Silhouette score curve
 ax1 = fig.add_subplot(gs[0, 0])
 ks = list(sil_scores.keys())
-s_mat = [sil_scores[k] for k in ks]
-s_st = [sil_state[k] for k in ks]
-ax1.plot(ks, s_mat, 'o-', color='#1565C0', lw=2.2, ms=7, label='Prop. de material (Gower)')
-ax1.plot(ks, s_st, 's--', color='#EF6C00', lw=1.8, ms=6, label='Material + Compacidad/Dens.')
-ax1.axvline(5, color='#2E7D32', ls=':', lw=1.6)
-ax1.annotate('k=5 óptimo\n(Sil = 0.729)', xy=(5, sil_scores[5]), xytext=(5.25, 0.755),
-             fontsize=8.5, fontweight='bold', color='#2E7D32',
+ax1.plot(ks, [sil_scores[k] for k in ks], 'o-', color='#1565C0', lw=2.2, ms=7, label='Prop. de material (Gower)')
+ax1.plot(ks, [sil_state[k] for k in ks], 's--', color='#EF6C00', lw=1.8, ms=6, label='Material + Compacidad/Dens.')
+ax1.axvline(3, color='#2E7D32', ls=':', lw=1.6)
+ax1.annotate('k=3 familias suelo\n(Sil = 0.691)', xy=(3, sil_scores[3]), xytext=(3.3, 0.745),
+             fontsize=8.3, fontweight='bold', color='#2E7D32',
              arrowprops=dict(arrowstyle='->', color='#2E7D32', lw=1.2))
 ax1.set_title('A. Índice Silhouette vs. N° Clústeres', fontsize=10.5, fontweight='bold', pad=8)
 ax1.set_xlabel('Número de clústeres (k)', fontsize=9.5)
@@ -440,23 +399,19 @@ ax1.set_ylim(0.40, 0.82)
 ax1.grid(True, alpha=0.3)
 ax1.legend(fontsize=8, loc='lower left')
 
-# 1B: Dendrograma truncado (Gower + Ward)
 ax2 = fig.add_subplot(gs[0, 1])
-cut_h5 = 0.5 * (Z_mat[-5, 2] + Z_mat[-4, 2])
-dendrogram(
-    Z_mat, truncate_mode='lastp', p=16, leaf_rotation=45, leaf_font_size=7.5,
-    show_contracted=True, color_threshold=cut_h5, ax=ax2
-)
-ax2.axhline(cut_h5, color='#C62828', ls='--', lw=1.4, label=f'Corte k = 5 (h = {cut_h5:.2f})')
+cut_h3 = 0.5 * (Z_mat[-3, 2] + Z_mat[-2, 2])
+dendrogram(Z_mat, truncate_mode='lastp', p=16, leaf_rotation=45, leaf_font_size=7.5,
+           show_contracted=True, color_threshold=cut_h3, ax=ax2)
+ax2.axhline(cut_h3, color='#C62828', ls='--', lw=1.4, label=f'Corte k = 3 familias (h = {cut_h3:.2f})')
 ax2.set_title('B. Dendrograma Jerárquico (Gower–Ward, n=285)', fontsize=10.5, fontweight='bold', pad=8)
 ax2.set_xlabel('Hojas agrupadas (tamaño del sub-clúster)', fontsize=9.5)
 ax2.set_ylabel('Distancia de enlace (Ward)', fontsize=9.5)
 ax2.legend(fontsize=8, loc='upper right')
 ax2.grid(True, axis='y', alpha=0.3)
 
-# 1C: PCA projection of natural soils colored by assigned UG (UG-2..UG-6)
 ax3 = fig.add_subplot(gs[0, 2])
-soil_df = df[df['UG'].isin(['UG-2', 'UG-3', 'UG-4', 'UG-5', 'UG-6']) & df['finos'].notna()].copy()
+soil_df = df[df['UG'].isin(['UG-2', 'UG-3', 'UG-4']) & df['finos'].notna()].copy()
 pca_cols = ['grava', 'arena', 'finos', 'IP_0', 'Compacidad_Ord']
 X_pca = soil_df[pca_cols].copy()
 X_pca['Compacidad_Ord'] = X_pca['Compacidad_Ord'].fillna(X_pca['Compacidad_Ord'].median())
@@ -465,124 +420,108 @@ U, S, Vt = np.linalg.svd(X_std.to_numpy(), full_matrices=False)
 PC = U[:, :2] * S[:2]
 var_exp = (S**2) / np.sum(S**2) * 100
 
-for ug in ['UG-3', 'UG-4', 'UG-5', 'UG-6', 'UG-2']:
+for ug in ['UG-2', 'UG-3', 'UG-4']:
     m = (soil_df['UG'] == ug).to_numpy()
-    ec = '#333333' if ug in ['UG-2', 'UG-5'] else 'white'
-    marker = '^' if ug == 'UG-2' else ('D' if ug == 'UG-6' else 'o')
-    sz = 46 if ug in ['UG-2', 'UG-6'] else 36
-    ax3.scatter(PC[m, 0], PC[m, 1], c=UG_COLORS[ug], edgecolors=ec, linewidths=0.5,
-                s=sz, alpha=0.88, marker=marker, label=UG_SHORT[ug])
+    mk = 'D' if ug == 'UG-4' else 'o'
+    sz = 46 if ug == 'UG-4' else 36
+    ax3.scatter(PC[m, 0], PC[m, 1], c=UG_COLORS[ug], edgecolors='white', linewidths=0.5,
+                s=sz, alpha=0.88, marker=mk, label=f"{UG_SHORT[ug]} (n={m.sum()})")
 
 ax3.set_title('C. Proyección PCA de Suelos Naturales (n=285)', fontsize=10.5, fontweight='bold', pad=8)
 ax3.set_xlabel(f'PC1 ({var_exp[0]:.1f}% var.: Finos/Plasticidad vs. Arena)', fontsize=9)
 ax3.set_ylabel(f'PC2 ({var_exp[1]:.1f}% var.: Grava / Compacidad)', fontsize=9)
 ax3.grid(True, alpha=0.3)
-ax3.legend(fontsize=7.3, loc='lower left', framealpha=0.92)
+ax3.legend(fontsize=7.6, loc='lower left', framealpha=0.92)
 
-fig.suptitle('Validación del Agrupamiento Multivariado — Suelos del Proyecto Paita', fontsize=12.5, fontweight='bold', y=1.01)
-fig1_path = os.path.join(FIG_DIR, '01_clustering_validacion_pca.png')
-fig.savefig(fig1_path, bbox_inches='tight')
+fig.suptitle('Validación del Agrupamiento Consolidado (v2.0) — Suelos del Proyecto Paita', fontsize=12.5, fontweight='bold', y=1.01)
+fig.savefig(os.path.join(FIG_DIR, '01_clustering_validacion_pca.png'), bbox_inches='tight')
 plt.close(fig)
 
 # --- FIGURA 2: Caracterización Geotécnica (4 paneles) ---
 fig, axes = plt.subplots(2, 2, figsize=(13.5, 10.2), dpi=180)
 plt.subplots_adjust(hspace=0.32, wspace=0.25)
 
-# 2A: Granulometría (%Arena vs %Finos)
 ax = axes[0, 0]
-for ug in ['UG-3', 'UG-4', 'UG-5', 'UG-6', 'UG-2']:
+for ug in ['UG-2', 'UG-3', 'UG-4']:
     sub = soil_df[soil_df['UG'] == ug]
-    ec = '#333333' if ug in ['UG-2', 'UG-5'] else 'white'
-    mk = '^' if ug == 'UG-2' else ('D' if ug == 'UG-6' else 'o')
-    ax.scatter(sub['arena'], sub['finos'], c=UG_COLORS[ug], edgecolors=ec, lw=0.5,
+    mk = 'D' if ug == 'UG-4' else 'o'
+    ax.scatter(sub['arena'], sub['finos'], c=UG_COLORS[ug], edgecolors='white', lw=0.5,
                s=42, alpha=0.88, marker=mk, label=f"{ug} (n={len(sub)})")
 ax.axhline(50, color='#333333', ls='--', lw=1.0, alpha=0.7)
 ax.axhline(12, color='#777777', ls=':', lw=1.0, alpha=0.7)
-ax.text(2, 51.5, 'Límite Finos = 50% (Gruesos / Finos SUCS)', fontsize=7.8, color='#333333')
-ax.text(2, 13.5, 'Finos = 12% (SP-SM / SM)', fontsize=7.8, color='#555555')
+ax.text(2, 51.5, 'Límite Finos = 50% (Gruesos UG-3 / Finos UG-2)', fontsize=7.8, color='#333333')
+ax.text(2, 13.5, 'Finos = 12% (Subunidad SP/SP-SM dentro de UG-3)', fontsize=7.8, color='#555555')
 ax.set_title('A. Distribución Granulométrica (% Arena vs. % Finos)', fontsize=10.5, fontweight='bold')
 ax.set_xlabel('Contenido de Arena (%)', fontsize=9.5)
 ax.set_ylabel('Contenido de Finos (%)', fontsize=9.5)
 ax.set_xlim(-2, 103)
 ax.set_ylim(-2, 102)
 ax.grid(True, alpha=0.3)
-ax.legend(fontsize=8, loc='upper right')
+ax.legend(fontsize=8.2, loc='upper right')
 
-# 2B: Carta de Plasticidad de Casagrande (LL vs IP)
 ax = axes[0, 1]
 ll_line = np.linspace(10, 50, 100)
-a_line = np.maximum(0.73 * (ll_line - 20), 0)
-u_line = np.maximum(0.9 * (ll_line - 8), 0)
-ax.plot(ll_line, a_line, 'k-', lw=1.4, label='Línea A: IP = 0.73(LL−20)')
-ax.plot(ll_line, u_line, 'k--', lw=1.0, alpha=0.6, label='Línea U')
+ax.plot(ll_line, np.maximum(0.73 * (ll_line - 20), 0), 'k-', lw=1.4, label='Línea A: IP = 0.73(LL−20)')
+ax.plot(ll_line, np.maximum(0.9 * (ll_line - 8), 0), 'k--', lw=1.0, alpha=0.6, label='Línea U')
 ax.fill_between([10, 29.6], 4, 7, color='#E1BEE7', alpha=0.25)
 ax.axhline(4, color='#7B1FA2', ls=':', lw=0.9, alpha=0.7)
 ax.axhline(7, color='#7B1FA2', ls=':', lw=0.9, alpha=0.7)
 ax.text(11, 5.2, 'Zona CL-ML / SC-SM (IP 4–7)', fontsize=7.5, color='#6A1B9A')
-
 plast = soil_df[soil_df['LL'].notna() & soil_df['IP'].notna()]
-for ug in ['UG-3', 'UG-4', 'UG-6', 'UG-2']:
+for ug in ['UG-2', 'UG-3', 'UG-4']:
     sub = plast[plast['UG'] == ug]
     if len(sub) == 0:
         continue
-    ec = '#333333' if ug == 'UG-2' else 'white'
-    mk = '^' if ug == 'UG-2' else ('D' if ug == 'UG-6' else 'o')
-    # Add tiny jitter to avoid exact integer overlap
+    mk = 'D' if ug == 'UG-4' else 'o'
     rng = np.random.default_rng(42)
-    jx = rng.uniform(-0.22, 0.22, size=len(sub))
-    jy = rng.uniform(-0.15, 0.15, size=len(sub))
-    ax.scatter(sub['LL'] + jx, sub['IP'] + jy, c=UG_COLORS[ug], edgecolors=ec, lw=0.5,
-               s=46, alpha=0.88, marker=mk, label=f"{ug} plástico (n={len(sub)})")
-
+    ax.scatter(sub['LL'] + rng.uniform(-0.22, 0.22, len(sub)),
+               sub['IP'] + rng.uniform(-0.15, 0.15, len(sub)),
+               c=UG_COLORS[ug], edgecolors='white', lw=0.5, s=46, alpha=0.88, marker=mk,
+               label=f"{ug} plástico (n={len(sub)})")
 ax.set_title('B. Carta de Plasticidad de Casagrande (Muestras Plásticas)', fontsize=10.5, fontweight='bold')
 ax.set_xlabel('Límite Líquido — LL (%)', fontsize=9.5)
 ax.set_ylabel('Índice de Plasticidad — IP (%)', fontsize=9.5)
 ax.set_xlim(12, 36)
 ax.set_ylim(-0.5, 11.5)
 ax.grid(True, alpha=0.3)
-ax.legend(fontsize=7.8, loc='upper left')
+ax.legend(fontsize=8, loc='upper left')
 
-# 2C: Densidad Seca por UG y Zona (showing LC vs LI/SD difference!)
 ax = axes[1, 0]
-dens_df = df[df['densidad seca'].notna() & df['UG'].isin(['UG-3', 'UG-4', 'UG-5'])].copy()
-ug_list_d = ['UG-3', 'UG-4', 'UG-5']
+dens_df = df[df['densidad seca'].notna() & df['UG'].isin(['UG-2', 'UG-3'])].copy()
+ug_list_d = ['UG-2', 'UG-3']
 positions = np.arange(len(ug_list_d))
 width = 0.25
 zona_colors = {'LC': '#1E88E5', 'LI': '#FB8C00', 'SD': '#43A047'}
 for zi, z in enumerate(['LC', 'LI', 'SD']):
-    vals_list = []
-    pos_list = []
+    vlist, plist = [], []
     for ui, ug in enumerate(ug_list_d):
         v = dens_df[(dens_df['UG'] == ug) & (dens_df['Zona'] == z)]['densidad seca'].to_numpy()
         if len(v) > 0:
-            vals_list.append(v)
-            pos_list.append(ui + (zi - 1) * width)
-    if vals_list:
-        bp = ax.boxplot(vals_list, positions=pos_list, widths=width * 0.85, patch_artist=True,
-                        medianprops=dict(color='black', lw=1.4),
-                        boxprops=dict(facecolor=zona_colors[z], alpha=0.75, edgecolor='#333333'),
-                        whiskerprops=dict(color='#333333'), capprops=dict(color='#333333'),
-                        flierprops=dict(marker='o', ms=4, alpha=0.6))
+            vlist.append(v)
+            plist.append(ui + (zi - 1) * width)
+    if vlist:
+        ax.boxplot(vlist, positions=plist, widths=width * 0.85, patch_artist=True,
+                   medianprops=dict(color='black', lw=1.4),
+                   boxprops=dict(facecolor=zona_colors[z], alpha=0.75, edgecolor='#333333'),
+                   whiskerprops=dict(color='#333333'), capprops=dict(color='#333333'),
+                   flierprops=dict(marker='o', ms=4, alpha=0.6))
 handles = [mpatches.Patch(facecolor=zona_colors[z], edgecolor='#333333', alpha=0.75, label=f'Zona {z}') for z in ['LC', 'LI', 'SD']]
 ax.legend(handles=handles, fontsize=8.5, loc='lower right')
 ax.set_xticks(positions)
-ax.set_xticklabels(['UG-3 (ML)\n(n=42)', 'UG-4 (SM)\n(n=27)', 'UG-5 (SP/SP-SM)\n(n=10)'], fontsize=9)
+ax.set_xticklabels([f'UG-2 (ML)\n(n={int((dens_df["UG"]=="UG-2").sum())})',
+                    f'UG-3 (Arenas SM/SP)\n(n={int((dens_df["UG"]=="UG-3").sum())})'], fontsize=9)
 ax.set_title('C. Densidad Seca de Campo por UG y Zona (n=79)', fontsize=10.5, fontweight='bold')
 ax.set_ylabel('Densidad seca γd (g/cm³)', fontsize=9.5)
 ax.set_ylim(1.46, 1.93)
 ax.grid(True, axis='y', alpha=0.3)
 ax.annotate('LC consistentemente más denso\n(~1.73 vs. ~1.55 g/cm³ en LI/SD)',
-            xy=(0.0, 1.75), xytext=(0.42, 1.865), fontsize=8.2, fontweight='bold', color='#0D47A1',
+            xy=(0.0, 1.75), xytext=(0.22, 1.865), fontsize=8.2, fontweight='bold', color='#0D47A1',
             arrowprops=dict(arrowstyle='->', color='#0D47A1', lw=1.2))
 
-# 2D: Humedad por UG diferenciando Calicata (CG) vs Wash Boring (W)
 ax = axes[1, 1]
-ugs_w = ['UG-2', 'UG-3', 'UG-4', 'UG-5', 'UG-6']
+ugs_w = ['UG-2', 'UG-3', 'UG-4']
 pos_w = np.arange(len(ugs_w))
-for ti, (tcode, tlbl, col, off) in enumerate([
-    ('CG', 'Calicatas (CG - en seco)', '#0288D1', -0.17),
-    ('W', 'Sondajes Lavado (W - con agua)', '#D81B60', 0.17)
-]):
+for tcode, col, off in [('CG', '#0288D1', -0.17), ('W', '#D81B60', 0.17)]:
     vlist, plist = [], []
     for ui, ug in enumerate(ugs_w):
         v = df[(df['UG'] == ug) & (df['Tipo_Exploracion'] == tcode)]['humedad'].dropna().to_numpy()
@@ -595,113 +534,91 @@ for ti, (tcode, tlbl, col, off) in enumerate([
                    boxprops=dict(facecolor=col, alpha=0.72, edgecolor='#333333'),
                    whiskerprops=dict(color='#333333'), capprops=dict(color='#333333'),
                    flierprops=dict(marker='o', ms=3.5, alpha=0.55))
-
 h2 = [
     mpatches.Patch(facecolor='#0288D1', edgecolor='#333333', alpha=0.72, label='Calicatas CG (humedad natural)'),
     mpatches.Patch(facecolor='#D81B60', edgecolor='#333333', alpha=0.72, label='Sondajes W (lavado con agua)'),
 ]
 ax.legend(handles=h2, fontsize=8.3, loc='upper left')
 ax.set_xticks(pos_w)
-ax.set_xticklabels(ugs_w, fontsize=9)
+ax.set_xticklabels(['UG-2 (ML)', 'UG-3 (Arenas)', 'UG-4 (CL/CL-ML)'], fontsize=9)
 ax.set_title('D. Humedad Natural por UG y Método de Exploración', fontsize=10.5, fontweight='bold')
 ax.set_ylabel('Contenido de humedad w (%)', fontsize=9.5)
 ax.set_ylim(-0.5, 25.5)
 ax.grid(True, axis='y', alpha=0.3)
 
-fig.suptitle('Caracterización Geotécnica de las Unidades de Suelo — Proyecto Paita', fontsize=13, fontweight='bold', y=0.995)
-fig2_path = os.path.join(FIG_DIR, '02_caracterizacion_suelos_ug.png')
-fig.savefig(fig2_path, bbox_inches='tight')
+fig.suptitle('Caracterización Geotécnica de las Unidades de Suelo (v2.0) — Proyecto Paita', fontsize=13, fontweight='bold', y=0.995)
+fig.savefig(os.path.join(FIG_DIR, '02_caracterizacion_suelos_ug.png'), bbox_inches='tight')
 plt.close(fig)
 
-# --- FIGURA 3: Distribución en Profundidad y por Zona ---
-fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), dpi=180, gridspec_kw={'width_ratios': [1.25, 1.0]})
-
-# 3A: Depth profile (interval bars showing IQR and min-max of depth for each UG)
+# --- FIGURA 3: Distribución Vertical y por Zona ---
+fig, axes = plt.subplots(1, 2, figsize=(14, 5.2), dpi=180, gridspec_kw={'width_ratios': [1.25, 1.0]})
 ax = axes[0]
-ug_order = ['UG-1', 'UG-2', 'UG-3', 'UG-4', 'UG-5', 'UG-6', 'UG-7', 'UG-8']
-y_pos = np.arange(len(ug_order))
-for i, ug in enumerate(ug_order):
+y_pos = np.arange(len(UG_ORDER))
+for i, ug in enumerate(UG_ORDER):
     g = df[df['UG'] == ug]
     z_all_ini = g['profundidad incio'].dropna()
     z_all_fin = g['profundidad final'].dropna()
-    q25_i, med_i, q75_i = z_all_ini.quantile([0.25, 0.5, 0.75])
-    if len(z_all_fin) > 0:
-        med_f = z_all_fin.median()
-        q75_f = z_all_fin.quantile(0.75)
-        max_f = z_all_fin.max()
-    else:
-        med_f = med_i + 0.25
-        q75_f = q75_i + 0.25
-        max_f = z_all_ini.max() + 0.25
-    # Whisker line min_ini to max_fin
+    med_i = z_all_ini.median()
+    med_f = z_all_fin.median() if len(z_all_fin) > 0 else med_i + 0.25
+    max_f = z_all_fin.max() if len(z_all_fin) > 0 else z_all_ini.max() + 0.25
     ax.plot([z_all_ini.min(), max_f], [i, i], color='#666666', lw=1.3, zorder=1)
-    # Main bar: median start to median end (or typical occurrence band)
-    bar_left = med_i
-    bar_w = max(med_f - med_i, 0.18)
-    ax.barh(i, bar_w, left=bar_left, height=0.52, color=UG_COLORS[ug], edgecolor='#222222', lw=0.9, zorder=3)
-    # Mark median start depth
+    ax.barh(i, max(med_f - med_i, 0.18), left=med_i, height=0.52, color=UG_COLORS[ug], edgecolor='#222222', lw=0.9, zorder=3)
     ax.scatter([med_i], [i], color='black', s=20, zorder=4)
-    ax.text(max_f + 0.12, i, f"n={len(g)}  (techo med: {med_i:.2f} m)", va='center', fontsize=8.2, color='#222222')
+    ax.text(max_f + 0.12, i, f"n={len(g)}  (techo med: {med_i:.2f} m)", va='center', fontsize=8.3, color='#222222')
 
 ax.set_yticks(y_pos)
-ax.set_yticklabels([UG_SHORT[u] for u in ug_order], fontsize=8.8)
+ax.set_yticklabels([UG_SHORT[u] for u in UG_ORDER], fontsize=8.8)
 ax.invert_yaxis()
 ax.set_xlabel('Profundidad desde superficie (m)', fontsize=9.5)
 ax.set_xlim(-0.15, 10.6)
 ax.set_title('A. Secuencia Estratigráfica Típica (Barra: techo–base medianos; Línea: rango total)', fontsize=10, fontweight='bold')
 ax.grid(True, axis='x', alpha=0.3)
 
-# 3B: Stacked horizontal bar of UG proportion by Zone (LC, LI, SD)
 ax = axes[1]
 ct = pd.crosstab(df['Zona'], df['UG'], normalize='index') * 100
-ct = ct.reindex(index=['LC', 'LI', 'SD'], columns=ug_order, fill_value=0)
+ct = ct.reindex(index=['LC', 'LI', 'SD'], columns=UG_ORDER, fill_value=0)
 left = np.zeros(len(ct))
-for ug in ug_order:
+for ug in UG_ORDER:
     vals = ct[ug].to_numpy()
     ax.barh(ct.index, vals, left=left, height=0.55, color=UG_COLORS[ug], edgecolor='#333333', lw=0.5, label=ug)
     for zi, v in enumerate(vals):
-        if v >= 6.0:
-            tc = 'white' if ug in ['UG-1', 'UG-6', 'UG-8'] else '#111111'
-            ax.text(left[zi] + v/2, zi, f"{v:.0f}%", ha='center', va='center', fontsize=8, fontweight='bold', color=tc)
+        if v >= 5.5:
+            tc = 'white' if ug in ['UG-1', 'UG-4', 'UG-6'] else '#111111'
+            ax.text(left[zi] + v/2, zi, f"{v:.0f}%", ha='center', va='center', fontsize=8.2, fontweight='bold', color=tc)
     left += vals
 
 ax.set_xlabel('Proporción de estratos registrados (%)', fontsize=9.5)
 ax.set_ylabel('Zona del proyecto', fontsize=9.5)
-ax.set_title('B. Composición de Unidades Geotécnicas por Zona', fontsize=10, fontweight='bold')
+ax.set_title('B. Composición de Unidades Geotécnicas por Zona (v2.0)', fontsize=10, fontweight='bold')
 ax.set_xlim(0, 100)
-ax.legend(ncol=4, fontsize=7.8, loc='lower center', bbox_to_anchor=(0.5, -0.25))
+ax.legend(ncol=3, fontsize=8, loc='lower center', bbox_to_anchor=(0.5, -0.25))
 ax.grid(True, axis='x', alpha=0.25)
 
-fig.suptitle('Distribución Vertical y Zonificación de Unidades Geotécnicas — Proyecto Paita', fontsize=12.5, fontweight='bold', y=1.01)
-fig3_path = os.path.join(FIG_DIR, '03_perfil_profundidad_estratigrafia.png')
-fig.savefig(fig3_path, bbox_inches='tight')
+fig.suptitle('Distribución Vertical y Zonificación de Unidades Geotécnicas (v2.0) — Proyecto Paita', fontsize=12.5, fontweight='bold', y=1.01)
+fig.savefig(os.path.join(FIG_DIR, '03_perfil_profundidad_estratigrafia.png'), bbox_inches='tight')
 plt.close(fig)
 
-# --- FIGURA 4: Columnas Estratigráficas Representativas por Zona ---
+# --- FIGURA 4: Columnas Estratigráficas Representativas ---
 rep_cals = [
     'CG-LC-AD-01', 'CG-LC-AD-13', 'CG-LC-AD-24', 'CG-LC-AD-51',
     'CG-LC-AD-91', 'CG-LI-AD-38', 'CG-LI-AD-68', 'CG-LI-AD-75',
     'CG-SD-AD-01', 'CG-SD-AD-05', 'W-LC-AD-07', 'W-LC-AD-11'
 ]
-fig, ax = plt.subplots(figsize=(14.5, 5.8), dpi=180)
-bar_w = 0.62
+fig, ax = plt.subplots(figsize=(14.5, 5.6), dpi=180)
 for idx_c, cal in enumerate(rep_cals):
     g = df[df['Calicata'] == cal].sort_values('profundidad incio')
     for _, r in g.iterrows():
         z0 = r['profundidad incio']
-        z1 = r['profundidad final']
-        if pd.isna(z1):
-            z1 = z0 + 0.35
+        z1 = r['profundidad final'] if pd.notna(r['profundidad final']) else z0 + 0.35
         h = max(z1 - z0, 0.08)
         ug = r['UG']
-        ax.bar(idx_c, h, bottom=z0, width=bar_w, color=UG_COLORS[ug], edgecolor='#222222', lw=0.7)
+        ax.bar(idx_c, h, bottom=z0, width=0.62, color=UG_COLORS[ug], edgecolor='#222222', lw=0.7)
         if h >= 0.45:
-            tc = 'white' if ug in ['UG-1', 'UG-6', 'UG-8'] else '#111111'
+            tc = 'white' if ug in ['UG-1', 'UG-4', 'UG-6'] else '#111111'
             lbl_txt = r['SUCS_clean'] if r['SUCS_clean'] != 'SIN_SUCS' else ug
             ax.text(idx_c, z0 + h/2, lbl_txt, ha='center', va='center', fontsize=7.2, fontweight='bold', color=tc)
 
-# Group separators
-for sep_x, lbl_z in [(4.5, ''), (7.5, ''), (9.5, '')]:
+for sep_x in [4.5, 7.5, 9.5]:
     ax.axvline(sep_x, color='#999999', ls='--', lw=1.0)
 ax.text(2.0, -0.35, 'Zona LC (Calicatas)', ha='center', fontsize=9, fontweight='bold', color='#1565C0')
 ax.text(6.0, -0.35, 'Zona LI (Calicatas)', ha='center', fontsize=9, fontweight='bold', color='#E65100')
@@ -712,19 +629,12 @@ ax.set_xticks(range(len(rep_cals)))
 ax.set_xticklabels(rep_cals, rotation=35, ha='right', fontsize=8.3)
 ax.set_ylabel('Profundidad (m)', fontsize=9.5)
 ax.set_ylim(6.5, -0.6)
-ax.set_title('Columnas Estratigráficas Representativas Clasificadas por Unidad Geotécnica (UG-1 a UG-8)', fontsize=11.5, fontweight='bold', pad=14)
+ax.set_title('Columnas Estratigráficas Representativas — Modelo Consolidado v2.0 (UG-1 a UG-6)', fontsize=11.5, fontweight='bold', pad=14)
 ax.grid(True, axis='y', alpha=0.3)
 
-leg_patches = [mpatches.Patch(facecolor=UG_COLORS[u], edgecolor='#222222', label=UG_SHORT[u]) for u in ug_order]
-ax.legend(handles=leg_patches, ncol=4, fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.22))
-
-fig4_path = os.path.join(FIG_DIR, '04_columnas_estratigraficas_ejemplo.png')
-fig.savefig(fig4_path, bbox_inches='tight')
+leg_patches = [mpatches.Patch(facecolor=UG_COLORS[u], edgecolor='#222222', label=UG_SHORT[u]) for u in UG_ORDER]
+ax.legend(handles=leg_patches, ncol=3, fontsize=8.2, loc='upper center', bbox_to_anchor=(0.5, -0.22))
+fig.savefig(os.path.join(FIG_DIR, '04_columnas_estratigraficas_ejemplo.png'), bbox_inches='tight')
 plt.close(fig)
 
-# Copy figures to artifact dir for embedding in artifact report
-for fp in [fig1_path, fig2_path, fig3_path, fig4_path]:
-    shutil.copy2(fp, os.path.join(ARTIFACT_DIR, os.path.basename(fp)))
-
-print("\nArchivos generados exitosamente en:", OUT_DIR)
-print("Figuras copiadas al directorio de artefactos:", ARTIFACT_DIR)
+print("\n[01 OK] Tablas y figuras v2.0 generadas en:", REPO_DIR)
