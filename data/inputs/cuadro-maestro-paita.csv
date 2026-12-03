@@ -1,0 +1,418 @@
+﻿Calicata, Muestra,profundidad incio,profundidad final,humedad,densidad humeda,densidad seca,grava,arena,finos,LL,LP,IP,SUCS,Descripcion
+CG-LC-AD-01,,0,0.3,,,,,,,,,,,Material orgánico.
+CG-LC-AD-01,M1,0.3,1.2,3,,,0,33.1,66.9,26,23,3,ML,"Limo arenoso(ML) , plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-01,M2,1.2,3.1,2.9,1.760,1.728,0,63,37,N.P.,N.P.,N.P.,SM,"Arena limoso(SM) , beige amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-01,M3,3.1,4.6,1.2,,,0,99.1,0.9,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), ocre amarillento, ligeramente humedo, no plástico. Compacidad : medianamente denso"
+CG-LC-AD-01,,4.6,,,,,,,,,,,,Rechazo al avance y fin de perforación - No se recupero muestra de roca.
+CG-LC-AD-02,,0,0.1,,,,,,,,,,,Material orgánico.
+CG-LC-AD-02,M1,0.1,0.6,2.3,,,0,43.1,56.9,23,21,2,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-02,M2,0.6,3.4,2.6,1.646,1.616,0,51.9,48.1,15,14,1,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-02,M3,3.4,5,1.3,,,0,92.4,7.6,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM), pardo amarillento, ligeramente humedo, no plástico. Consistencia: medianamente denso."
+CG-LC-AD-03,,0,0.1,,,,,,,,,,,"Material orgánico, con desechos de basura y ramas secas."
+CG-LC-AD-03,M1,0.1,2.5,2.7,1.728,1.697,0,31.6,68.4,24,22,2,ML,"Limo arenoso (ML), beige a plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-03,M2,2.5,3.7,3.1,,,0,51.1,48.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-03,M3,3.7,5,3,,,0,53.3,46.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-04,,0,0.1,,,,,,,,,,,"Material orgánico, con desechos de basura y ramas secas."
+CG-LC-AD-04,M1,0.1,2.4,2.4,,,0,32.1,67.9,28,26,2,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-04,M2,2.4,4.5,2.2,1.632,1.613,0,42.3,57.7,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), pardo amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-04,M3,4.5,6,1.2,,,0,91.4,8.6,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente gradada con limo (SP-SM) , pardo amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-05,,0,0.2,,,,,,,,,,,"Orgánico / marrón, suelto y raíces."
+CG-LC-AD-05,M1,0.2,1.4,2.6,,,0,44.7,55.3,23,21,2,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-05,M2,1.4,3.6,2.1,1.777,1.752,0,66.5,33.5,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a pardo, ligeramente humedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-05,M3,3.6,5,2.8,,,0,52.3,47.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo a amarillento, ligeramente humedo, no plástica. Compacidad: denso"
+CG-LC-AD-06,,0,0.7,,,,,,,,,,,Orgánico / raíces y basura.
+CG-LC-AD-06,M1,0.7,2.1,3.2,,,0,36,64,25,22,3,ML,"Limo con arenoso(ML), plomo a blanquecino, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso."
+CG-LC-AD-06,M2,2.1,2.4,2.1,,,0,50.7,49.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-06,M3,2.4,4.6,2.2,1.705,1.677,0,57.1,42.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a pardo, ligeramente humedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-06,M4,4.6,6,2,,,0,70,30,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, no plástico. Compacidad: denso"
+CG-LC-AD-08,,0,0.1,,,,,,,,,,,Relleno
+CG-LC-AD-08,M1,0.1,0.5,3.2,,,0,47.8,52.2,23,21,2,ML,"Limo arenoso (ML), pardo a rojizo, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-08,M2,0.5,2.9,4.1,,,0,33.3,66.7,27,25,2,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-08,M3,2.9,5,3.9,1.602,1.580,0,39.2,60.8,24,22,2,ML,"Limo arenoso (ML), pardo amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-09,,0,0.1,,,,,,,,,,,Relleno
+CG-LC-AD-09,M1,0.1,1.2,2.2,,,1.1,69,29.8,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), rojizo, ligeramente humedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-09,M2,1.2,3.7,3,,,0,51.6,48.4,19,17,2,SM,"Arena limosa (SM), beige blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-09,M3,3.7,6,3.3,1.865,1.836,0,61.2,38.8,17,16,1,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-10,,0,0.5,,,,,,,,,,,"Orgánico / raíces, basura y desmonte."
+CG-LC-AD-10,M1,0.5,2.9,3.8,,,0,52.3,47.7,17,15,2,SM,"Arena limosa (SM), beige, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-10,M2,2.9,4,2.7,1.868,1.844,0,52.3,47.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), plomo blanquecino, ligeramente humedo, no plástico. Compacidad: denso"
+CG-LC-AD-10,M3,4,5,2.2,,,0,50.1,49.9,19,17,2,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-11,,0,0.5,,,,,,,,,,,Orgánico / raíces y basura.
+CG-LC-AD-11,M1,0.5,3.8,3.2,,,0,38.3,61.7,26,24,2,ML,"Limo arenoso (ML), beige, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-11,M2,3.8,4.7,3.1,1.898,1.872,0,39.6,60.4,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, no plástico. Compacidad: denso"
+CG-LC-AD-11,M3,4.7,6,3.1,,,0,45.6,54.4,22,21,1,ML,"Limo arenoso (ML), pardo amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-12,,0,0.1,,,,,,,,,,,Orgánico / raíces secas.
+CG-LC-AD-12,M1,0.1,0.5,1.6,,,1.8,56.5,41.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), rojizo, ligeramente humedo, no plástico. Compacidad medianamente denso"
+CG-LC-AD-12,M2,0.5,3.2,2.1,1.687,1.664,1.2,28.6,70.2,26,23,3,ML,"Limo arenoso (ML) , beige blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-12,M3,3.2,5,0.5,,,1.6,44.5,53.9,22,21,1,ML,"Limo arenoso (ML) , plomo claro, ligeramente humedo, baja plasticidad. Compacidad : denso"
+CG-LC-AD-13,,0,0.1,,,,,,,,,,,Orgánico / raíces secas.
+CG-LC-AD-13,M1,0.1,0.6,0.7,,,2.8,55.5,41.7,22,18,4,SC - SM,"Arena Limo arcilloso (SC-SM), plomo a blanquecino, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-13,M2,0.6,4.7,1.2,1.589,1.562,0,39.9,60.1,23,21,2,ML,"Limo arenoso (ML), beige, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-13,M3,4.7,5.5,0.5,,,0.3,83.6,16.1,N.P.,N.P.,N.P.,SM,"Arena limosa (SM) , ocre amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-13,,5.5,,,,,,,,,,,,Costa cálcarea / Caliche. Condición de fin de excavación / rechazo.
+CG-LC-AD-14,,0,0.1,,,,,,,,,,,"Orgánico / marrón, suelto, y raices."
+CG-LC-AD-14,M1,0.1,2.4,0.7,,,0.4,26.7,72.9,25,23,2,ML,"Limo arenoso (ML), plomo a blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso."
+CG-LC-AD-14,M3,1.2,6,0.5,1.892,1.870,0,84.2,15.8,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-14,M2,2.4,4.2,1.7,,,0,27.1,72.9,24,22,2,ML,"Limo arenoso (ML), beige a amarillento, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso."
+CG-LC-AD-15,,0,0.1,,,,,,,,,,,Orgánico /
+CG-LC-AD-15,M1,0.1,1.2,0.3,,,0.2,46.6,53.2,28,26,2,ML,"Limo arenoso (ML), plomo a blanquecino, subanguloso, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-15,M2,1.2,4.8,1.2,1.838,1.805,0,20.8,79.2,25,22,3,ML,"Limo con arena (ML), plomo claro, subanguloso, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-15,M3,4.8,6,1.5,,,0,25.3,74.7,27,24,3,ML,"Limo con arena (ML), ocre amarillento, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-16,,0,0.5,,,,,,,,,,,"Orgánico / marrón, suelto, y raices."
+CG-LC-AD-16,M1,0.5,1.8,1.5,,,0,24.1,75.9,28,26,2,ML,"Limo con arena (ML), plomo a blanquecino, subanguloso, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-16,M2,1.8,3.2,1.6,1.858,1.832,0.2,22.9,76.9,23,21,2,ML,"Limo con arena (ML), plomo claro, subanguloso, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-16,M3,3.2,5,1.8,,,0,36,64,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), ocre amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso a denso"
+CG-LC-AD-17,,0,0.4,,,,,,,,,,,"Orgánico / marrón, suelto, y raices."
+CG-LC-AD-17,M1,0.4,1.9,1.5,,,0,20.7,79.3,25,22,3,ML,"Arena limosa (ML), beige blanquecino, subanguloso, ligeramente humedo, baja plásticidad. Compacidad: suelto"
+CG-LC-AD-17,M2,1.9,3.3,2.1,1.854,1.826,0,36.4,63.6,24,21,3,ML,"Limo arenoso (ML), beige, subangulosa, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-17,M3,3.3,5.08,1,,,0,23.3,76.7,N.P.,N.P.,N.P.,ML,"Limo con arena (ML), ocre amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-18,,0,0.4,,,,,,,,,,,"Orgánico / marrón, suelto, y raices."
+CG-LC-AD-18,M1,0.4,1.9,0.8,,,1.3,33.5,65.2,29,27,2,ML,"Limo arenoso (ML), beige blanquecino, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-18,M3,1.9,3.1,1.2,1.770,1.747,0.9,37.9,61.2,27,25,2,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-18,M3,3.1,5,1.3,,,0.8,58.7,40.5,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-19,,0,0.5,,,,,,,,,,,"Orgánico / marrón, suelto, y raices."
+CG-LC-AD-19,M1,0.5,2.9,0.3,1.855,1.823,0,26.5,73.5,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-19,M2,2.9,3.8,1.4,,,0,39.4,60.6,24,23,1,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-19,M3,3.8,5.08,2.6,,,0.9,85.1,13.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso a suelto"
+CG-LC-AD-20,,0,0.1,,,,,,,,,,,"Orgánico / marrón, suelto y raices secas."
+CG-LC-AD-20,M1,0.1,0.7,0.8,,,0.6,44.1,55.3,27,26,1,ML,"Limo arenoso (ML) beige, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-20,M2,0.7,2.9,0.3,,,0.7,26.7,72.6,23,21,2,ML,"Limo con arena (ML), plomo blanquecino, subanguloso, ligeramente humedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LC-AD-20,M3,2.9,5.5,2.1,1.752,1.726,2.8,63.3,33.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM) de color pardo a amarillento, subanguloso, liigeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-20,,5.5,,,,,,,,,,,,"Costra calcárea (Caliche). Cementación calcárea, dura. Condición de fin de excavación / rechazo."
+CG-LC-AD-21,,0,0.1,,,,,,,,,,,"Orgánico / marrón, suelto y raices."
+CG-LC-AD-21,M1,0.1,0.4,1.8,,,0.3,55.4,44.3,20,16,4,SC - SM,"Arena limo arcillosa (SC-SM), rojizo, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso."
+CG-LC-AD-21,M2,0.4,1.2,2.9,,,0.3,47.1,52.7,24,22,2,ML,"Limo arenoso (ML), amarillento, subanguloso, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso."
+CG-LC-AD-21,M3,1.2,3.6,2.1,,,0.2,34.8,65,24,23,1,ML,"Limo arenoso (ML), plomo a blanquecino, subanguloso, ligeramente humedo, baja plásticidad. Compacidad: denso"
+CG-LC-AD-21,M4,3.6,5.8,2.3,1.893,1.865,1.1,74,24.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM) , pardo a amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-22,,0,0.4,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces secas."
+CG-LC-AD-22,M1,0.4,1.4,1.3,,,1.4,30.8,67.8,26,23,3,ML,"Limo arenoso (ML), beige blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-22,M2,1.4,3.5,1.5,1.686,1.664,0.2,30.7,69.2,23,21,2,ML,"Limo arenoso (ML), plomo claro, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-22,M3,3.5,5,1.5,,,0,48,52,24,23,1,ML,"Limo arenoso(ML), color ocre amarillento, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-23,,0,0.4,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces secas."
+CG-LC-AD-23,M1,0.4,1.5,2,,,0.7,26.4,72.9,28,25,3,ML,"Limo arenoso (ML), plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad.. Compacidad: medianamente denso"
+CG-LC-AD-23,M2,1.5,3.8,1.6,1.718,1.698,0,34,66,26,23,3,ML,"Limo arenoso (ML), amarillento, subanguloso, ligeramente húmedo, baja plásticidad, Compacidad: medianamente denso"
+CG-LC-AD-23,M3,3.8,5,1.3,,,0,40.2,59.8,26,23,3,ML,"Limo arenoso (ML), ocre amarillento, subanguloso, ligeramente húmedo, baja plasticidad, óxidos de hierro(limonita) en mayor cantidad. Compacidad: denso"
+CG-LC-AD-24,,0,0.4,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces secas."
+CG-LC-AD-24,M1,0.4,1.7,1,,,0,37.2,62.8,24,22,2,ML,"Limo arenoso (ML) , beige blanquecino,subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-24,M2,1.7,3.3,1.2,1.757,1.736,0,41.8,58.2,23,21,2,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-24,M3,3.3,4.7,0.4,,,0.4,89.8,9.8,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM), ocre amarillento, suanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-24,,4.7,,,,,,,,,,,,"Roca sedimentaria arenisca con presencia de conchas, consolidada"
+CG-LC-AD-25,,0,0.5,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces."
+CG-LC-AD-25,M1,0.5,2.7,0.6,1.748,1.748,0.4,36.8,62.7,24,21,3,ML,"Limo arenoso (ML), cenizo a blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-25,M2,2.7,3.7,0.5,,,1.7,57.4,41,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo a amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-25,M3,3.7,5,0.5,,,0,83.5,16.5,N.P.,N.P.,N.P.,SM,"Arena Limosa (SM), color ocre amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-25,M1,5,6,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria arenisca / Condición de fin de excavación / rechazo.
+CG-LC-AD-26,,0,0.7,,,,,,,,,,,"Orgánico, con presencia de raíces secas."
+CG-LC-AD-26,M1,0.7,2.4,0.3,,,0.4,41.8,57.8,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, no plástico, con fragmentos subangulosos de caliza. Presencia de óxidos de hierro en poca cantidad. Compacidad : medianamente denso"
+CG-LC-AD-26,M2,2.4,3.8,0.2,,,0.2,95.1,4.7,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), beige amarillento, subanguloso, ligeramente húmeda, no plástica. Compacidad : medianamente denso"
+CG-LC-AD-26,M3,3.8,6,1.9,1.857,1.832,0,60.7,39.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a amarillento, subanguloso, ligeramente húmeda, no plástica. Compacidad: denso. Observación: De 4.10 a 4.60 m presenta fragmentos de costra cálcera."
+CG-LC-AD-27,,0,0.6,,,,,,,,,,,"Orgánico, con presencia de raíces secas."
+CG-LC-AD-27,M1,0.6,1,1.9,,,0,48.7,51.3,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, no plástico. Compacidad : medianamente denso"
+CG-LC-AD-27,M2,1,2.8,2,1.775,1.761,0,24.4,75.6,27,24,3,ML,"Limo con arena (ML) , plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad : medianamente denso"
+CG-LC-AD-27,M3,2.8,5,1.2,,,0,71.6,28.4,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, subanguloso, ligeramente húmedo, no plástico, con fragmentos subangulosos. Compacidad : denso"
+CG-LC-AD-28,,0,0.2,,,,,,,,,,,"Orgánico, con presencia de raíces secas."
+CG-LC-AD-28,M1,0.2,0.8,1.8,,,0,38.5,61.5,23,21,2,ML,"Limo arenoso (ML), plomo claro blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-28,M2,0.8,2.3,1.6,,,0,57.5,42.5,N.P.,N.P.,N.P.,SM,"Arena Limosa (SM), beige, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-28,M3,2.3,3.8,0.5,1.693,1.693,0,31.2,68.8,27,25,2,ML,"Limo arenoso (ML), plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-28,M4,3.8,5,1.8,,,0,31.1,68.9,N.P.,N.P.,N.P.,ML,"Limo arenoso(ML) de color amarillo ocre intenso, subanguloso, ligeramente húmedo, no plástico. Compacidad : medianamente denso"
+CG-LC-AD-29,,0,0.2,,,,,,,,,,,"Orgánico, con presencia de raíces secas."
+CG-LC-AD-29,M1,0.2,2.7,1.8,,,0,46.2,53.8,25,24,1,ML,"Limo arenoso (ML), plomo claro a blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: mendianamente denso"
+CG-LC-AD-29,M2,2.7,5.5,1.9,,,0,39.8,60.2,23,22,1,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: mendianamente denso"
+CG-LC-AD-29,M3,5.5,6,1.4,,,0,71.9,28.1,N.P.,N.P.,N.P.,SM,"Arena limosa (SM) ocre amarillento, subanguloso, ligeramente húmedo, no plástico.Compacidad : Denso"
+CG-LC-AD-30,,0,0.2,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces."
+CG-LC-AD-30,M1,0.2,2.6,1.7,,,0,39.4,60.6,27,25,2,ML,"Limo con arenoso (ML), plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-30,M2,2.6,3,2.1,,,0,28.7,71.3,24,22,2,ML,"Limo arenoso (ML), beige a pardo, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-30,M3,3,5,1.4,1.705,1.688,0,35.9,64.1,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), color pardo amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-31,,0,0.4,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces."
+CG-LC-AD-31,M1,0.4,2.6,1.7,,,0,49.1,50.9,23,21,2,ML,"Limo arenoso (ML), subanguloso, plomo blanquecino,ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-31,M2,2.6,3.6,1.4,1.700,1.683,0,35.5,64.5,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-31,M3,3.6,5,1.7,,,0,38.3,61.7,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), pardo amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-32,,0,0.1,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces."
+CG-LC-AD-32,M1,0.1,2,2.3,,,0,47.4,52.6,24,22,2,ML,"Limo arenoso (ML) , plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad.Compacidad: medianamente denso"
+CG-LC-AD-32,M2,2,2.2,2.1,1.844,1.809,0,48.8,51.2,25,23,2,ML,"Limo arenoso (ML), beige a blanco, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-33,,0,0.1,,,,,,,,,,,"Orgánico, marrón, suelto, con presencia de raíces."
+CG-LC-AD-33,M1,0.1,2.1,1.6,,,0,26.3,73.7,26,25,1,ML,"Limo arenoso (ML), plomo blanquecino, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-33,M2,2.1,2.8,1.9,,,0,36.5,63.5,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige a blanco, subanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-33,M3,2.8,5,6.3,1.772,1.740,0,36.6,63.4,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), pardo a amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-34,,0,0.1,,,,,,,,,,,"Orgánico / marrón, suelto y raices."
+CG-LC-AD-34,M1,0.1,2.2,4.1,,,0,49.7,50.3,25,23,2,ML,"Limo arenoso (ML), plomo claro blanquecino, subanguloso, ligeramente húmedo, de baja plásticidad. Compacidad: denso."
+CG-LC-AD-34,M2,2.2,2.5,2.3,,,0,29.5,70.5,22,21,1,ML,"Limo arenoso (ML), beige blanquecino, subanguloso, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-34,M3,2.5,5.1,1.2,1.779,1.748,0,69.4,30.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo a amarillento, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-34,,5.1,,,,,,,,,,,,"Roca, sin recuperación de muestra. Condición de fin de excavación / rechazo."
+CG-LC-AD-35,,0,0.5,,,,,,,,,,,Material Orgánico
+CG-LC-AD-35,M1,0.5,2.5,1.4,,,0,39.9,60.1,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), plomo claro blanquecino, subanguloso, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-35,M2,2.5,3.5,1.8,1.793,1.765,0.4,42.1,57.5,27,25,2,ML,"Limo arenoso (ML), beige, subanguloso, ligeramente humedo, baja plásticidad. Compacidad : denso"
+CG-LC-AD-35,M3,3.5,6,1.7,,,0,50.5,49.5,N.P.,N.P.,N.P.,SM,"Arena Limosa (SM) amarillo ocre intenso, subanguloso, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-46,,0,0.05,,,,,,,,,,,Orgánico
+CG-LC-AD-46,M0,0.05,0.2,1.8,,,0,46,54,23,21,2,ML,"Limo arenoso (ML), marrón, subanguloso, ligera humedad, baja plasticidad. Compacidad: Suelto."
+CG-LC-AD-46,M1,0.9,1.1,1.9,,,0,44.9,55.1,23,22,1,ML,"Limo arenoso (ML), plomo claro, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LC-AD-46,M2,1.1,1.7,1.9,,,0,42.8,57.2,26,24,2,ML,"Limo arenoso (ML), pardo, subanguloso, baja humedad, no plástico. Presencia de fragmentos duros al tacto y oxidos de hierro (limonita). Compacidad: medianamente denso"
+CG-LC-AD-46,M3,1.7,6,1.3,1.764,1.713,0,44.7,55.3,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), pardo, subanguloso, baja humedad, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-47,,0,0.05,,,,,,,,,,,Relleno Orgánico
+CG-LC-AD-47,M1,0.05,0.6,2,,,0,58.7,41.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), plomo claro, subanguloso, baja humedad, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-47,M2,0.6,2.7,1.8,,,0,37.7,62.3,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), amarillento, subanguloso, ligeramente humedado, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-47,M3,2.7,6,1.7,1.782,1.761,0,58.2,41.8,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo, subanguloso, baja humedad, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-48,,0,0.3,,,,,,,,,,,Orgánico con raíces secas.
+CG-LC-AD-48,M1,0.3,1.1,2,,,0,48.4,51.6,25,23,2,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-48,M2,1.1,3.7,1.7,1.717,1.697,0,42.3,57.7,23,21,2,ML,"Limo arenoso (ML), pardo amarillento, subanguloso, ligeramente húmedo, baja plasticidad. Compacidad : denso"
+CG-LC-AD-48,,3.7,,,,,,,,,,,,"Roca sedimentaria con restos de conchas marinas. cementación calcárea, dura. Condición de fin de excavación / rechazo. Sin recuperación de muestra"
+CG-LC-AD-49,,0,0.05,,,,,,,,,,,Relleno orgánico
+CG-LC-AD-49,M1,0.05,0.7,1.9,,,0,49.9,50.1,25,23,2,ML,"Limo arenoso (ML), blanco, subanguloso, baja humedad, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-49,M2,0.7,3,1.6,1.636,1.620,0,63,37,N.P.,N.P.,N.P.,SM,"Arena limosa (ML), beige, subanguloso, ligeramente humedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-49,M3,3,4.6,1.3,,,1.9,59.8,38.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente humedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-49,,4.6,,,,,,,,,,,,"Capa sedimentaria / costra cálcarea - Caliche. Cementación calcárea, dura. Condición de fin de excavación / rechazo."
+CG-LC-AD-50,,0,0.05,,,,,,,,,,,Relleno
+CG-LC-AD-50,M1,0.05,0.5,2.3,,,0,59.1,40.9,15,14,1,SM,"Arena limosa (SM), beige blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-50,M2,0.5,3.8,5.9,,,2.3,79.7,17.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-50,M1,3.8,5,-,,,-,-,-,-,-,-,Roca,"Roca sedimentaria / Caliza, beige, grano fino, consolidada. Presencia de conchas. Condición de fin de excavación / rechazo."
+CG-LC-AD-51,,0,0.05,,,,,,,,,,,Relleno
+CG-LC-AD-51,M1,0.5,3.1,1.5,,,0,29.2,70.8,25,23,2,ML,"Limo con arena (ML), beige blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-51,M2,3.1,4.6,1.1,,,0,88.7,11.3,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-51,M3,4.6,4.9,16.8,1.701,1.691,1.4,88.9,9.6,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-51,,4.9,,,,,,,,,,,,"Roca sedimentaria / caliza, beige, grano fino, consolidada con restos de conchas. Condición de fin de excavación / rechazo.Sin recuperación de muestra representativa."
+CG-LC-AD-52,,0,0.1,,,,,,,,,,,Orgánico / raíces secas.
+CG-LC-AD-52,M1,0.1,3,2,,,0,57.2,42.8,18,16,2,SM,"Arena con limo, pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-52,M2,3,5.2,0.3,1.739,1.729,0,92.1,7.9,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo, pardo amarillento, seco , no plástico. Compacidad: medianamente denso"
+CG-LC-AD-52,M3,5.2,5.4,20,,,0,98.4,1.6,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP) , pardo amarillento, húmedo, no plastico. Compacidad: denso"
+CG-LC-AD-52,,5.4,,,,,,,,,,,,Arenisca grano fino fuertemente consolidada. Condición de fin de excavación / rechazo. Sin recuperación de muestra representativa
+CG-LC-AD-53,,0,0.3,,,,,,,,,,,Órgánico con raíces secas.
+CG-LC-AD-53,M1,0.3,4,2.3,1.703,1.689,0,49.3,50.7,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML) ,pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-53,M2,4,4.5,-,,,-,-,-,-,-,-,Roca,"Roca sedimentaria / Arenisca, beige, grano fino, consolidada con conchas. Condición de fin de excavación / rechazo. Sin recuperación de muestra representativa"
+CG-LC-AD-54,,0,0.05,,,,,,,,,,,Relleno
+CG-LC-AD-54,M1,0.05,0.3,3,,,0,63.2,36.8,17,15,2,SM,"Arena limosa (SM), beige, ligeramente húmedo, baja plasticidad. Compacidad: suelto"
+CG-LC-AD-54,M2,0.3,2.5,4.1,,,0,56.4,43.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LC-AD-54,M1,2.5,5,-,,,-,-,-,-,-,-,Roca,"Roca / arenisca, beige, consolidada con restos de conchas / rechazo de avance."
+CG-LC-AD-55,,0,0.2,,,,,,,,,,,Orgánico con raíces secas.
+CG-LC-AD-55,M1,0.2,2.2,1.6,,,0,53.3,46.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LC-AD-55,M2,2.2,2.4,2.1,,,0,38.8,61.2,23,21,2,ML,"Limo arenoso (ML), ocre amarillento, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LC-AD-55,,2.4,,,,,,,,,,,,Costra calcárea fuertemente consolidada. Condición de fin de excavación / rechazo.
+CG-LC-AD-56,,0,0.2,,,,,,,,,,,Relleno / raíces secas dispersas
+CG-LC-AD-56,M1,0.2,2.4,1.9,,,0,74.8,25.2,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo a blanquecino, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LC-AD-56,M1,2.4,5,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria fuertemente consolidada. Condición de fin de excavación / rechazo.
+CG-LC-AD-58,,0,0.25,,,,,,,,,,,Relleno / con raíces secas dispersas
+CG-LC-AD-58,M1,0.25,1.2,2.8,,,0,67.9,32.1,16,15,1,SM,"Arena limosa (SM), gris a pardo, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LC-AD-58,,1.2,,,,,,,,,,,,"Fragmento de roca metamorfica, gris oscura, foliada, Condición de fin de excavación / rechazo. Sin recuperación de muestra"
+CG-LC-AD-61,,0,0.1,,,,,,,,,,,Relleno (Presencia de raices secas dispersas)
+CG-LC-AD-61,M1,0.1,1.6,0.9,,,0,95.4,4.6,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), ocre amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-61,M2,1.6,5,1.2,1.597,1.568,0,68.4,31.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LC-AD-61,M3,5,6,1.8,,,0,92.9,7.1,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente gradada con limo (SP-SM), beige, ligeramente húmedo, no plástico. Compacidad: Suelto"
+CG-LC-AD-62,M1,0,2.8,0.8,,,0,72.2,27.8,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige, fino, seco, no plástico. Compacidad: suelto"
+CG-LC-AD-62,M2,2.8,4.9,0.6,1.712,1.682,0,97.1,2.9,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), pardo amarillento, seco, no plástico. Compacidad: Medianamente denso."
+CG-LC-AD-77,M1,0.4,1.9,4.4,,,0,71,29,N.P.,N.P.,N.P.,SM,
+CG-LC-AD-77,M2,1.9,3,4.5,,,0,68.3,31.7,N.P.,N.P.,N.P.,SM,
+CG-LC-AD-78,,0,0.5,,,,,,,,,,,Orgánico con presencia de raíces y ramas secas.
+CG-LC-AD-78,M1,0.5,1.5,11.8,,,0,60.9,39.1,20,16,4,SM,"Arena limosa (SM), ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-78,M2,1.5,2.7,11,,,0,96.4,3.6,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), ocre amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-78,,2.7,,,,,,,,,,,,"Roca sedimentaria / Arenisca, grano fino, consolidada con conchas, Condición de fin de excavación / rechazo. Sin recuperación de muestra."
+CG-LC-AD-79,,0,0.7,,,,,,,,,,,Orgánico con presencia de raíces y ramas secas.
+CG-LC-AD-79,M1,0.7,1.7,2.2,,,0,60.3,39.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-79,M2,1.7,3.8,0.9,1.744,1.716,0,69.6,30.4,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-79,,3.8,,,,,,,,,,,,"Roca sedimentaria / Arenisca. Beige, grano fino, consolidada. Condición de fin de excavación / rechazo. Sin recuperación de muestra."
+CG-LC-AD-80,,0,0.4,,,,,,,,,,,"Orgánico con presencia de raíces, ramas secas."
+CG-LC-AD-80,M1,0.4,2.7,3.2,,,0,68,32,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-80,,2.7,,,,,,,,,,,,"Roca sedimentaria / Arenisca, grano fino, consolidada con conchas Condición de fin de excavación / rechazo. Sin recuperación de muestra."
+CG-LC-AD-81,,0,0.3,,,,,,,,,,,Orgánico con presencia de raíces y ramas secas.
+CG-LC-AD-81,M1,0.3,1,2.9,,,0,52.5,47.5,22,18,4,SC - SM,"Arena limo arcillosa (SC-SM), beige blanquecino, ligeramente húmedo, plástico. Compacidad: medianamente compacto"
+CG-LC-AD-81,M1,1,6,-,,,-,-,-,-,-,-,Roca,"Arenisca. Beige, grano fino, consolidada. Presencia de restos fósiles. Condición de fin de excavación / rechazo."
+CG-LC-AD-82,,0,0.5,,,,,,,,,,,Orgánico con presencia de raíces y ramas secas.
+CG-LC-AD-82,M1,0.5,0.9,4.2,,,0,68.1,31.9,15,11,4,SC - SM,"Arena limo con arcilla (SC-SM), marrón claro, ligeramente húmedo, plástico. Compacidad: denso"
+CG-LC-AD-82,M2,0.9,2.8,5,,,0,74.1,25.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico. . Compacidad: denso"
+CG-LC-AD-82,,2.8,,,,,,,,,,,,Costra cálcarea / caliche . Condición de fin de excavación / rechazo
+CG-LC-AD-83,,0,0.1,,,,,,,,,,,Orgánico con presencia de raíces.
+CG-LC-AD-83,M1,0.1,0.6,5,,,0,74.1,25.9,19,15,4,SC - SM,"Arena limo arcillosa (SC-SM), marrón, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso."
+CG-LC-AD-83,M2,0.6,3.2,4,,,0,75.6,24.4,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso."
+CG-LC-AD-83,,2.8,,,,,,,,,,,,Caliche cementado. Condición de fin de excavación / rechazo.
+CG-LC-AD-84,,0,0.3,,,,,,,,,,,Relleno / raíces secas dispersas.
+CG-LC-AD-84,M1,0.3,2,4.7,,,0,52.7,47.3,16,14,2,SM,"Arena limosa (SM), blanquecino a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-84,M2,2,3.4,3.1,,,0,89.3,10.7,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo(SP-SM), pardo a amarillento,ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-84,,3.4,,,,,,,,,,,,caliche. Condición de fin de excavación / rechazo.
+CG-LC-AD-85,,0,0.5,,,,,,,,,,,Relleno
+CG-LC-AD-85,M1,0.5,2.1,7.2,,,0,66.5,33.5,17,15,2,SM,"Arena limosa (SM), plomo blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-85,M2,2.1,3.8,7,,,0,73.1,26.9,15,14,1,SM,"Arena limosa (SM), pardo a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-85,M3,3.8,6,4.4,1.802,1.777,0,92.3,7.7,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente con limo (SP-SM), marrón rojizo, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-86,,0,0.3,,,,,,,,,,,Relleno
+CG-LC-AD-86,M1,0.3,1.6,7.8,,,0,59.2,40.8,18,14,4,SC - SM,"Arena limo arcillosa (SC-SM), beige a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-86,M2,1.6,2.8,3.5,,,0,87,13,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-86,,2.8,,,,,,,,,,,,"Roca sedimentaria / Arenisca, deige, grano fino, consolidada. Condición de fin de excavación / rechazo. Sin recuperación de muestra"
+CG-LC-AD-87,,0,0.5,,,,,,,,,,,Relleno
+CG-LC-AD-87,M1,0.5,1.3,7.4,,,0,48.5,51.5,25,22,3,ML,"Limo arenoso (ML), beige a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-87,M2,1.3,3.2,6.4,,,0,66.4,33.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-87,M3,3.2,4.2,4.4,1.747,1.718,12.3,80.6,7.1,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente gradada con limo (SP-SM), ocre amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LC-AD-87,,4.2,,,,,,,,,,,,"Roca sedimentaria / Arenisca, beige, grano fino, consolidada.Condición de fin de excavación / rechazo. No se recupero muestra."
+CG-LC-AD-88,,0,0.5,,,,,,,,,,,Relleno
+CG-LC-AD-88,M1,0.5,2.1,8.1,,,0,62.6,37.4,15,13,2,SM,"Arena limosa (SM), plomo blanquecino, ligeramente húmedo, baja plasticidad. Compacidad : medianamente denso"
+CG-LC-AD-88,M2,2.1,3.6,10.3,,,0,74.8,25.2,18,16,2,SM,"Arena limosa (SM), marrón rojizo, ligeramente húmedo, baja plasticidad. Compacidad : medianamente denso"
+CG-LC-AD-88,M3,3.6,4.7,2,1.757,1.731,0,80.7,19.3,N.P.,N.P.,N.P.,SM,"Arena pobremente graduada (SP), marrón rojizo, ligeramente húmedo, no plástico.Compacidad : medianamente denso"
+CG-LC-AD-88,M4,4.7,6,1.7,,,0,95.1,4.9,N.P.,N.P.,N.P.,SP,"Arena limosa (SM), marrón rojizo, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LC-AD-89,,0,0.2,,,,,,,,,,,"Orgánico con presencia de raíces, ramas."
+CG-LC-AD-89,M1,0.2,1.2,1.5,,,0.9,81.5,17.5,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino, ligeramente húmedo no plástico. Compacidad: medianamente denso."
+CG-LC-AD-89,,1.2,,,,,,,,,,,,capa sedimentaria / Costra cálcarea (Caliche). Condición de fin de excavación / rechazo
+CG-LC-AD-90,,0,0.4,,,,,,,,,,,"Orgánico con presencia de raíces, ramas."
+CG-LC-AD-90,,0.4,,,,,,,,,,,,"capa sedimentaria / Costra cálcarea / Caliche, cementación natural de cabonato de calcio, dura. Condición de fin de excavación / rechazo"
+CG-LC-AD-91,,0,0.3,,,,,,,,,,,Relleno
+CG-LC-AD-91,M1,0.3,2.6,1.5,,,0,85.1,14.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a plomo, ligeramente húmedo, no plástico. Compacidad: denso."
+CG-LC-AD-91,M2,2.6,6,15.2,,,0.7,3.7,95.6,30,22,8,CL,"Arcilla de baja plasticidad (CL), marrón rojizo, ligeramente húmedo, baja plasticidad. Consistencia : compacto"
+CG-LC-AD-92,,0,0.1,,,,,,,,,,,Relleno
+CG-LC-AD-92,M1,0.1,1,2.4,,,0,72.9,27.1,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a plomo, ligeramente húmedo, no plástico. Presencia de fragmentos duros al tacto. Compacidad: denso"
+CG-LC-AD-92,M2,1,3.4,7,,,0,20.6,79.4,29,23,6,CL - ML,"Arcilla limosa con arena (CL-ML), marrón rojizo, ligeramente húmedo, baja plasticidad. Presencia de fragmentos duros al tacto. Consistencia : compacto"
+CG-LC-AD-92,,3.4,,,,,,,,,,,,capa sedimentaria / Costra cálcarea / Caliche. Condición de fin de excavación / rechazo
+CG-LC-AD-94,,0,0.05,,,,,,,,,,,Relleno Orgánico
+CG-LC-AD-94,M1,0.05,0.6,2.4,,,0,55.1,44.9,16,14,2,SM,"Limo arenoso (ML), fino, marrón, ligeramente humedado, plástico. Compacidad: Medianamente denso."
+CG-LC-AD-94,M2,0.6,4.2,2.4,,,0,58.6,41.4,17,16,1,SM,"Arena limosa (SM), amarillo, ligera humedad, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-94,,4.2,,,,,,,,,,,,Caliche cementado / Condición de fin de excavación / rechazo.
+CG-LC-AD-07,,0,0.4,,,,,,,,,,,"Orgánico, presencia de raíces y basura."
+CG-LC-AD-07,M1,0.4,1.2,2.2,,,0,26.2,73.8,24,22,2,ML,"Limo arenoso (ML), plomo blanquecino, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-07,M2,1.2,4.3,3.1,,,0,39.9,60.1,24,21,3,ML,"Limo arenoso (ML), beige, ligeramente humedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LC-AD-07,M3,4.3,4.7,2.8,,,0,28.8,71.2,25,23,2,ML,"Limo arenoso (ML), pardo, ligeramente humedo, baja plasticidad. Compacidad: denso"
+CG-LC-AD-07,M4,4.7,7,0.9,1.804,1.781,0,98.6,1.4,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada (SP), pardo amarillento, ligeramente humedo, no plástico. Compacidad: denso"
+CG-LI-AD-36,M1,0,0.7,1.4,,,3.2,59.5,37.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM). marrón claro, subanguloso, ligeramente húmedo, no plástico. Compacidad: suelto"
+CG-LI-AD-36,M2,0.7,3,1.9,,,0,37.1,62.9,23,21,2,ML,"Limo arenoso (ML) , blanquecino, subanguloso, ligeramente húmedo, no plástico Compacidad: medianamente denso"
+CG-LI-AD-36,M3,3,5,2.3,1.680,1.628,0,31.6,68.4,26,24,2,ML,"Limo arenoso (ML), pardo a amarillento, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad: denso"
+CG-LI-AD-37,M1,0,0.9,2.6,,,1.3,43.1,55.6,25,22,3,ML,"Limo arenoso, (ML), marrón claro, ligeramente húmedo, baja plásticidad. Compacidad : Suelto."
+CG-LI-AD-37,M2,0.9,3,2.4,1.592,1.536,2.7,34,63.2,24,23,1,ML,"Limo arenoso (ML), subanguloso, blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LI-AD-37,M3,3,3.3,2.4,,,0,39.8,60.2,23,21,2,ML,"Limo arenoso (ML), pardo, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LI-AD-37,M4,3.3,5,1.3,,,0,57.2,42.8,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo a amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LI-AD-38,M1,0,0.5,1,,,0.7,72.7,26.5,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, subanguloso, ligeramente húmedo, no plástico Compacidad : Suelto."
+CG-LI-AD-38,M2,0.5,2.6,1.4,,,0,57.3,42.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige a pardo, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-38,M3,2.6,4.6,1,1.652,1.603,1.6,41.2,57.2,23,21,2,ML,"Limo arenoso (ML), ocre amarillento, ligeramente húmedo, baja plásticidad. Compacidad: denso"
+CG-LI-AD-38,M1,4.6,5,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria mixta carbonatada /Arenisca con restos de conchas fuertemente consolidada. Condición de fin de excavación / rechazo.
+CG-LI-AD-39,M1,0,0.5,1.8,,,0,38.9,61.1,25,23,2,ML,"Limo arenoso (ML), marrón claro, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad : Suelto"
+CG-LI-AD-39,M2,0.5,1.7,1.4,,,0.7,48.6,50.8,18,16,2,ML,"Limo arenoso (ML), beige a pardo, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LI-AD-39,M3,1.7,5,1.4,1.667,1.612,0,43.7,56.3,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), subanguloso, ocre amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LI-AD-40,M1,0,0.3,2.5,,,0,36.5,63.5,23,21,2,ML,"Limo arenoso (ML), marrón claro, subanguloso, ligeramente húmedo, baja plásticidad. Compacidad : Suelto."
+CG-LI-AD-40,M2,0.3,5,2.2,1.596,1.547,0,43.8,56.2,26,24,2,ML,"Limo arenoso (ML), subanguloso, pardo a ocre amarillento, ligeramente húmedo, baja plásticidad. Compacidad: Medianamente denso"
+CG-LI-AD-41,M1,0,0.5,1.7,,,1.3,69.3,29.3,N.P.,N.P.,N.P.,SM,"Arena limosa(SM), marrón claro, ligeramente húmedo, no plástico. Compacidad : Suelto."
+CG-LI-AD-41,M2,0.5,3,2.1,,,0,47.6,52.4,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LI-AD-41,M3,3,6,0.6,1.598,1.528,0,97.8,2.2,N.P.,N.P.,N.P.,SP,"Arena pobremente gradada (SP), pardo a ocre amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso a suelto"
+CG-LI-AD-42,M1,0,0.3,1.9,,,2.1,50,48,N.P.,N.P.,N.P.,SM,"Arena limosa, (SM), marrón claro, ligeramente húmedo, no plástico. Compacidad : Suelto."
+CG-LI-AD-42,M2,0.3,5,1.8,1.689,1.621,0,47.6,52.4,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LI-AD-42,M1,5,5.5,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria arenisca con conchas fuertemente cementada. Observación: Rechazo al avance del rotomartillo
+CG-LI-AD-43,M1,0,0.3,2.6,,,9.6,51.4,38.9,15,13,2,SM,"Arena limosa (SM), marrón claro, ligeramente húmedo, baja plasticidad. Compacidad : Suelto."
+CG-LI-AD-43,M2,0.3,3,2.5,,,0,34.4,65.6,23,21,2,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LI-AD-43,M3,3,5,1.5,1.673,1.612,0,42.8,57.2,25,23,2,ML,"Limo arenoso (ML), subangulosa, pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: Medianamente denso"
+CG-LI-AD-44,M1,0,0.7,1.9,,,2.7,40.6,56.7,24,22,2,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-LI-AD-44,M2,0.7,3,1.6,1.571,1.515,0,38.4,61.6,23,21,2,ML,"Limo arenoso (ML), pardo, ligeramente húmedo, baja plásticidad. Compacidad: Medianamente denso"
+CG-LI-AD-44,M3,3,5,1,,,4.2,54,41.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), ocre amarillento, ligeramente húmedo, no plástico. Fragmentos duros al tacto Compacidad: denso"
+CG-LI-AD-45,M1,0,0.3,1.9,,,0,55.1,44.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, ligeramente húmedo, no plástico. Compacidad : Suelto"
+CG-LI-AD-45,M2,0.3,1.6,2.8,,,0,46.3,53.7,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), blanquecino a pardo, ligeramente húmedo, no plástico. Compacidad: Medianamente denso"
+CG-LI-AD-45,M3,1.6,5,1.4,1.605,1.547,0,34.8,65.2,N.P.,N.P.,N.P.,ML,"Limo arenoso (ML), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LI-AD-57,M1,0.4,2.2,3.4,,,0,73,27,N.P.,N.P.,N.P.,SM,
+CG-LI-AD-59,M1,0.4,1.4,5.2,,,0,67.2,32.8,N.P.,N.P.,N.P.,SM,
+CG-LI-AD-60,M1,0.3,1.2,2.9,,,0,67.9,32.1,N.P.,N.P.,N.P.,SM,
+CG-LI-AD-63,M1,0,2.8,4.3,,,0,67.3,32.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige, ligeramente húmedo, baja plasticidad. Compacidad: suelto."
+CG-LI-AD-63,M2,2.8,6,5,1.560,1.500,0,94.8,5.2,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM) , pardo amarillento,en estado seco, baja plasticidad. Compacidad: Medianamente denso"
+CG-LI-AD-64,M1,0,0.3,0.9,,,0,90,10,N.P.,N.P.,N.P.,SP - SM,Relleno / Arena con raíces secas.
+CG-LI-AD-64,M2,0.3,2.8,1.2,1.582,1.542,0,96.8,3.2,N.P.,N.P.,N.P.,SP,"Arena pobremente graduada con limo (SP-SM), beige blanquecino,en estado seco, no plástico. Compacidad: medianamente denso."
+CG-LI-AD-65,,0,0.6,,,,,,,,,,,Orgánico / Arena con raíces dispersas.
+CG-LI-AD-65,M1,0.6,2.8,0.9,1.583,1.543,0,78.4,21.6,N.P.,N.P.,N.P.,SM,"Arena Limosa (SM), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-65,M2,2.8,4.1,1.5,,,0,94.2,5.8,N.P.,N.P.,N.P.,SP - SM,"Arena limosa (SM), parda amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-65,,4.1,,,,,,,,,,,,"Roca sedimentaria mixta /Arenisca carbonatada con restos de conchas, fuertemente consolidada. Rechazo al avance. Sin recuperación de muestra."
+CG-LI-AD-66,,0,0.6,,,,,,,,,,,Suelo superficial / Arena con raíces secas dispersas.
+CG-LI-AD-66,M1,0.6,3.7,1.2,1.608,1.561,0.8,87.5,11.7,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente gradada con limo (SP-SM), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-66,M2,3.7,5,0.9,,,0,92.7,7.3,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente gradada con limo (SP-SM), parda amarillento,en estado seco, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-67,,0,0.4,,,,,,,,,,,"Relleno , raíces secas dispersas."
+CG-LI-AD-67,M1,0.4,2.4,0.4,,,0,87.8,12.2,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), fino, blanquecino amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso."
+CG-LI-AD-67,M1,2.4,4.7,-,,,-,-,-,-,-,-,Roca,"Roca sedimentaria mixta /Arenisca con restos de conchas, fuertemente consolidada. Obs: Estrato rocoso atravesado con rotomartillo."
+CG-LI-AD-67,,4.7,5,,,,,,,,,,,"Depósito marino / Ambiente sedimentario Arena pobremente graduada con limo (SP-SM), fina, blanquecino amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso."
+CG-LI-AD-68,M1,0,1.1,0.3,,,1.1,78.2,20.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, seco, no plástico. Compacidad : Suelto"
+CG-LI-AD-68,M2,1.1,3.2,0.6,,,9.4,73,17.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino,en estado seco, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-68,M3,3.2,5.5,0.3,1.581,1.523,0,86.5,13.5,N.P.,N.P.,N.P.,SM,"Arena con limo, parda amarillento,en estado seco, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-68,M4,5.5,6,-,,,-,-,-,-,-,-,Roca,"Roca sedimentaria /Arenisca grano fino con oxidos de hierro, fuertemente cementada"
+CG-LI-AD-70,M1,0,0.3,0.3,,,8.5,82.4,9.1,N.P.,N.P.,N.P.,SP - SM,"Arena pobremente graduada con limo (SP-SM), marrón claro, seco, no plástico. Compacidad : Suelto"
+CG-LI-AD-70,M2,0.3,4,0.3,1.606,1.550,0,84,16,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), blanquecino a pardo,en estado seco, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-70,M1,4,4.2,-,,,-,-,-,-,-,-,Caliche,Lente de caliche
+CG-LI-AD-70,M3,4.2,6,1.3,,,0,76.3,23.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-71,M1,0.3,3,0.3,,,0,84.9,15.1,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino,en estado seco, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-71,M2,3,6,1.5,1.553,1.505,0,71,29,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige blanquecino, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-72,,0,0.3,,,,,,,,,,,Relleno / con raíces secas dispersas
+CG-LI-AD-72,M1,0.3,3.4,1.4,1.591,1.539,0,78.3,21.7,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), beige claro, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-72,M2,3.4,5,3.3,,,0,62.8,37.2,15,14,1,SM,"Arena limosa (SM), pardo ocre a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-LI-AD-73,M1,0,0.4,0.3,,,5.4,82.5,12.1,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, seco, no plástico. Compacidad : Suelto."
+CG-LI-AD-73,M2,0.4,4.2,1.6,1.602,1.544,0,73.5,26.5,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), fina, beige a pardo, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-73,M1,4.2,5.2,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria mixta /Arenisca carbonatada con restos de conchas(bioclástico) fuertemente consolidada con oxidos de hierro
+CG-LI-AD-73,M3,5.2,6,2.1,,,0,63.4,36.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), fina, beige a pardo, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-74,M1,0,0.6,0.6,,,11.2,76,12.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, seco, no plástico. Compacidad :"
+CG-LI-AD-74,M2,0.6,3.8,2,1.594,1.510,0,76.4,23.6,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), blanquecino a amarillento, ligeramente húmedo, no plástico. Compacidad: denso"
+CG-LI-AD-74,M1,3.8,6,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria mixta /Arenisca carbonatada con restos de conchas fuertemente consolidada
+CG-LI-AD-75,M1,0,0.7,0.3,,,12.4,72.6,14.9,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), marrón claro, seco, no plástico. Compacidad : Suelto."
+CG-LI-AD-75,M2,0.7,3.1,1.9,1.615,1.535,0,78.7,21.3,N.P.,N.P.,N.P.,SM,"Arena limosa (SM), blanquecino a amarillento, ligeramente húmedo, no plástico. Compacidad: medianamente denso"
+CG-LI-AD-75,M3,3.1,4.6,2.7,,,0,53.1,46.9,19,17,2,SM,"Arena limosa (SM), pardo a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LI-AD-75,M1,4.6,5,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria mixta /Arenisca carbonatada con restos de conchas(bioclástico) fuertemente consolidada
+CG-LI-AD-76,M1,0,0.4,2.2,,,0,67.2,32.8,22,20,2,SM,"Arena limosa (SM), marrón claro, ligeramente húmedo, baja plasticidad . Compacidad : Suelto."
+CG-LI-AD-76,M2,0.4,4.8,1.3,1.608,1.514,0,65.8,34.2,17,15,2,SM,"Arena limosa (SM), blanquecino a amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-LI-AD-76,M1,4.8,5,-,,,-,-,-,-,-,-,Roca,Roca sedimentaria / Conglomerado con lentes de arena bien consolidada
+CG-LI-AD-93,M1,0.3,3.5,6.2,,,0,6.5,93.5,30,24,6,CL - ML,
+CG-LI-AD-93,M1,3.5,4,-,,,-,-,-,-,-,-,Roca,costra cálcarea
+CG-SD-AD-01,M1,0,0.3,1.9,,,0.4,43.2,56.4,24,21,3,ML,"Limo arenoso (ML), beige claro, subanguloso, ligeramente húmedo, baja plasticidad . Compacidad: Suelto."
+CG-SD-AD-01,M2,0.3,1.6,2.1,,,0.9,37.2,61.9,24,21,3,ML,"Limo arenoso (ML), subanguloso, blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: suelto"
+CG-SD-AD-01,M3,1.6,3,1.7,1.612,1.541,1.9,32.4,65.8,23,21,2,ML,"Depósito marino / Ambiente sedimentario Limo arenoso (ML), subangulosa, blanquecino a pardo amarillento, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-SD-AD-02,M1,0,0.4,3.9,,,0,28.7,71.3,25,22,3,ML,"Limo arenoso (ML), fino, beige, ligeramente húmedo, baja plásticidad. Compacidad : Suelto."
+CG-SD-AD-02,M2,0.4,1.9,3.1,,,0,25.9,74.1,25,22,3,ML,"Limo arenoso (ML), forma subangulosa, beige a blanquecino, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-SD-AD-02,M3,1.9,3,2.4,1.603,1.526,0,18.9,81.1,26,23,3,ML,"Limo arenoso (ML), forma subangulosa, blanquecino a pardo amarillento, ligeramente húmedo, baja plásticidad. Compacidad: medianamente denso"
+CG-SD-AD-03,M1,0,0.2,0.5,,,7,46,47,14,12,2,SM,"Arena limosa (SM) , fino, beige, seco, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-03,M2,0.2,1,0.7,,,6,47.6,46.4,16,14,2,SM,"Arena limosa (SM), fino, beige lanquecino, seco, baja plásticidad. Compacidad: medianamente denso"
+CG-SD-AD-03,M3,1,3,0.6,1.615,1.544,0,55.9,44.1,N.P.,N.P.,N.P.,SM,"Depósito marino / Ambiente sedimentario Arena limosa, fino (SM) , blanquecino a pardo amarillento, en estado seco, no plástico. Compacidad: medianamente denso"
+CG-SD-AD-04,M1,0,0.3,0.7,,,2.4,49.6,48,18,16,2,SM,"Arena limosa (SM) , fino, beige, ligeramente húmedo, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-04,M2,0.3,3,0.7,1.562,1.505,1.6,51.9,46.5,19,17,2,SM,"Arena limosa (SM), blanquecino a pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-05,M1,0,0.3,1.3,,,4.2,55.1,40.7,17,15,2,SM,"Arena limosa (SM), fino, beige, ligeramente húmedo, baja plasticidad. de Compacidad: Suelto."
+CG-SD-AD-05,M2,0.3,1.4,1.3,,,0,36.6,63.4,23,21,2,ML,"Limo arenoso (ML), fino, beige a blanquecino,ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-05,M3,1.4,3,1.1,1.572,1.526,0,46.6,53.4,25,23,2,ML,"Limo arenoso (ML) , fino, blanquecino a pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-06,M1,0,0.2,0.4,,,0.3,24.5,75.2,26,23,3,ML,"Limo arenoso (ML) , fino, beige, ligeramente húmedo, baja plásticidad. Compacidad: Suelto."
+CG-SD-AD-06,M2,0.2,1.6,0.6,,,0.3,25.2,74.5,24,21,3,ML,"Limo arenoso (ML), fino, blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-06,M3,1.6,3,1.5,1.640,1.562,0,31.9,68.1,27,24,3,ML,"Limo arenoso, fino, blanquecino a pardo amarillento, en estado seco, baja plásticidad. Compacidad: medianamente denso"
+CG-SD-AD-07,M1,0,0.5,1.5,,,0,32.4,67.6,26,23,3,ML,"Limo arenoso (ML) , fino, beige, ligeramente húmedo, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-07,M2,0.5,1.2,2,,,0,33.4,66.6,25,22,3,ML,"Limo arenoso (ML), forma subangulosa, blanquecino a pardo, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-07,M3,1.2,3,1,1.606,1.548,0.6,36.3,63.1,16,14,2,ML,"Limo arenoso (ML), forma subangulosa, blanquecino a pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-08,M1,0,0.6,3.6,,,2.2,43.1,54.7,27,24,3,ML,"Limo arenoso (ML), fino, beige, húmedo, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-08,M2,0.6,1.8,2.4,,,0,31.3,68.7,27,24,3,ML,"Limo arenoso( ML), beige blanquecino, húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-08,M3,1.8,3,2.3,1.632,1.548,0,30.2,69.8,25,22,3,ML,"Limo arenoso (ML), forma subangulosa, pardo amarillento, húmedo, baja plasticidad. Compacidad: denso"
+CG-SD-AD-09,M1,0,0.3,1.6,,,1,32,67,27,24,3,ML,"Limo arenoso (ML), fino, beige, ligeramente húmedo, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-09,M2,0.3,1.8,2.9,,,0,33,67,24,21,3,ML,"Limo arenoso(ML), beige blanquecino, ligeramente húmedo, baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-09,M3,1.8,4,3.4,1.572,1.503,0,34.1,65.9,26,24,2,ML,"Limo arenoso (ML), pardo amarillento, ligeramente húmedo, baja plasticidad. Compacidad: denso"
+CG-SD-AD-10,M1,0,0.6,3.4,,,0,35,65,25,22,3,ML,"Limo arenoso (ML), fino, beige, ligeramente húmedo, baja plasticidad. Compacidad: Suelto."
+CG-SD-AD-10,M2,0.6,2.2,3.2,,,0,29,71,26,23,3,ML,"Limo arenoso (ML), beige blanquecino, ligeramente húmedo,baja plasticidad. Compacidad: medianamente denso"
+CG-SD-AD-10,M3,2.2,4,3,1.676,1.615,0,31,69,23,21,2,ML,"Limo arenoso (ML), pardo amarillento, ligeramentr húmedo, baja plasticidad. Compacidad: medianamente denso a denso"
+W-LC-AD-01,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-01,M1,1.5,1.95,11.8,,,4,14.9,81.1,24,21,3,ML,"Depósito Marino Limo arenoso (ML), fino, de color beige, ligeramente húmedo, baja plasticidad , con presencia de óxidos de hierro. Compacidad: muy densa (N=81). Muestra: M-01.Ingreso 0.45 m"
+W-LC-AD-01,M2,3,3.45,9.4,,,0.4,9.8,89.8,24,22,2,ML,"Depósito Marino Limo (ML), gris blanquecino, ligeramente húmedo, baja plasticidad. Presencia de óxido de hierro. Compacidad: muy denso (N=83). Muestra: M-02. Ingreso 0.45 m"
+W-LC-AD-01,,4.5,4.6,,,,,,,,,,,"Ensayo de penetración dinámica CTP-01 por método de lavado para verificar continuidad, registrándose rechazo técnico (R/100). Sin recuperación de muestra. Ingresó 0.10 m."
+W-LC-AD-02,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-02,M1,1.2,1.35,11,,,2.2,32.1,65.7,25,23,2,ML,"Depósito Marino Limo arenoso (ML), blanquecino a pardo, ligeramente húmedo, baja plasticidad, con presencia de óxidos de hierro. Compacidad: densa . Avance por lavado suspendido por alta resistencia; se usó cono y caña Muestra M-1, alcanzando rechazo (R) a los 0.15 m."
+W-LC-AD-03,,0,0.3,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-03,M1,1.5,1.95,8.3,,,0.5,26.4,73.1,26,23,3,ML,"Depósito Marino Limo arenoso (ML), blanquecino a pardo, ligeramente húmedo, baja plasticidad, con trazas de óxido de hierro (limonita) paralela a la perforación. Compacidad: muy densa. (N=61). Muestra M-01. Ingresó 0.45 m"
+W-LC-AD-03,,2.6,,,,,,,,,,,,Fin de la exploración por alta resistencia y rechazo al avance del lavado por presencia de costra calcárea
+W-LC-AD-04,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-04,M1,1.5,1.92,5.6,,,0,13.5,86.5,24,21,3,ML,"Depósito Marino Limo (ML), blanquecino a gris, ligeramente húmedo, baja plasticidad, óxido de hierro. Compacidad: muy denso. (N=R). Muestra M-01. Ingresó 0.42 m. Concluido por rechazo (R) al avance."
+W-LC-AD-04,M2,3,3.15,15.1,,,0.7,26.4,73,23,21,2,ML,"Depósito Marino Limo con arena (ML), pardo amarillento, ligeramente húmedo, baja plasticidad, con óxido de hierro. Compacidad: muy densa. (N=R). Muestra M-02 .Ingresó 0.13 m. Concluido por rechazo (R) al avance."
+W-LC-AD-04,,4,4.13,,,,,,,,,,,ensayo de penetración estándar CTP-01. Ingresó 0.13 m. Ensayo concluido por rechazo (R) al avance.
+W-LC-AD-05,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-05,M1,1.5,1.95,16.2,,,1.2,34.6,64.2,N.P.,N.P.,N.P.,ML,"Depósito Marino Limo arenoso (ML), blanquecino a pardo, ligeramente húmedo, no plástico, con presencia de óxido de hierro. Compacidad: densa. (N=45). Muestra M-01. Ingresó 0.45m."
+W-LC-AD-05,M2,3,3.45,19,,,0,30.3,69.7,N.P.,N.P.,N.P.,ML,"Depósito Marino Limo arenoso (ML), color blanquecino a pardo, ligeramente húmedo, no plástico, con presencia de lentes e impregnaciones de óxidos de hierro. Compacidad: muy densa. (N=56). Muestra: M-02. Ingresó 0.45m."
+W-LC-AD-05,,4.5,4.51,,,,,,,,,,,"Ensayo SPT-03 finalizado a los 4.51 m por rechazo definitivo (R). Sin recuperación de muestra, debido a la presencia de estrato fuertemente cementado."
+W-LC-AD-06,,0,0.3,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-06,M1,1.5,1.92,15.9,,,1,48.2,50.8,N.P.,N.P.,N.P.,ML,"Depósito Marino Limo arenoso (ML), blanquecino a pardo, ligeramente húmedo, no plástico. Compacidad: Muy denso. (N=R). Muestra: M-01. Ingresó 0.42m."
+W-LC-AD-06,M2,3,3.45,13.2,,,0,47.8,52.2,N.P.,N.P.,N.P.,ML,"Depósito Marino Limo arenoso (ML), color amarillento a pardo claro, ligeramente húmedo, no plástico, con impregnaciones de óxidos de hierro. Compacidad: muy densa. (N=57), Muestra M-02, ingresó 0.15 m"
+W-LC-AD-06,,3.72,,,,,,,,,,,,Fin de exploración por alta resistencia al hincado.
+W-LC-AD-07,,0,0.3,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-07,M1,1.5,1.95,6.1,,,8.1,63.9,28.1,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa (SM), pardo a amarillento, ligeramente húmedo, no plástico, oxidos de hierro. Compacidad: muy denso. (N=91). Muestra: M-01. Ingresó 0.45m."
+W-LC-AD-07,M2,3,3.45,9.5,,,12.5,65,22.5,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena con limo, color amarillo-anaranjado debido a las impregnaciones de óxidos de hierro, ligeramente húmedo, no plástico. Compacidad: Muy denso. (N=54). Muestra: M-02. Ingresó 0.45m."
+W-LC-AD-07,M3,4.5,4.95,10.5,,,10.7,66.5,22.7,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa (SM), pardo a amarilento, seco, no plástico, con óxidos de hierro (de tonalidad amarillenta- anaranjada) . Compacidad: Muy densa. (N=62). M-03 . Ingresó 0.45m."
+W-LC-AD-07,,6,6.03,,,,,,,,,,,Ensayo CTP-01 finalizado a los 6.03 m por rechazo definitivo (R). Sin recuperación de muestra (REC: 0.00 m) debido a la presencia de estrato fuertemente cementado.
+W-LC-AD-08,,0,0.3,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-08,M1,1.5,1.95,10.8,,,2.9,73.6,23.5,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa (SM), pardo amarillento a blanquecino en sectores, ligeramente húmedo, no plástico, con óxidos de hierro. Compacidad: muy denso. (N=56). Muestra: M-01, ingresó 0.45 m."
+W-LC-AD-08,M2,3,3.14,18.6,,,1.1,72.6,26.3,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa (SM), grano fino a medio, marrón oscuro, sobre una base de tonos pardos y blanquecinos, ligeramente húmedo, no plástico. Compacidad: Muy denso. (N= R). Muestra: M-02 . Ingresó 0.14 m."
+W-LC-AD-08,,4,,,,,,,,,,,,Finalización de la exploración por imposibilidad de avance durante el lavado (rechazo).
+W-LC-AD-09,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-09,M1,1.5,1.86,8.7,,,15.5,57.8,26.7,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa con grava (SM), pardo amarillento a blanquecino, ligeramente húmedo, no plástico. Con presencia de óxidos de hierro. Compacidad: muy denso. (N=R). Muestra: M-01. Ingresó 0.36 m."
+W-LC-AD-09,,2.7,,,,,,,,,,,,Fin de la exploración a los 2.70 m por alta resistencia / rechazo al hincado
+W-LC-AD-10,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-10,M1,1.5,1.95,7.8,,,22.7,36.3,41,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa con grava (SM), pardo amarillento a blanquecino, baja húmeda, no plástico, con óxidos de hierro. Compacidad: muy denso. (N=66). Muestra: M-01. Ingresó 0.45 m."
+W-LC-AD-10,,2.5,,,,,,,,,,,,Fin de la exploración a los 2.50 m por alta resistencia / rechazo al hincado
+W-LC-AD-11,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-LC-AD-11,M1,1.5,1.95,23.2,,,0,6.9,93.1,27,21,6,CL - ML,"Depósito Aluvial Arcilla limosa (CL-ML), grisaceo a pardo, húmedo, plástico, con óxidos de hierro. Consistencia: firme. (N=30). Muestra: M-01.Ingresó 0.45 m."
+W-LC-AD-11,M2,3,3.4,21.6,,,19.3,9,71.7,29,23,6,CL - ML,"Depósito Marino Arcilla limosa con grava (CL-ML) , grisaceo a pardo amarillento, húmedo, plástico, con óxidos de hierro. Consistencia: duro. (N=R). Muestra: M-02. Ingresó 0.40 m. Presencia de costra calcárea al final de la caña."
+W-LC-AD-11,,3.7,,,,,,,,,,,,Fin de la exploración por alta resistencia / rechazo al hincado
+W-SD-AD-01,,0,0.2,,,,,,,,,,,Material orgánico. Muestra: M/L
+W-SD-AD-01,M1,1.5,1.95,16.7,,,6.8,24.3,68.9,23,21,2,ML,"Depósito Marino Limo arenoso (ML), pardo a amarillento, ligeramente húmedo, baja plasticidad, con óxidos de hierro. Compacidad: muy densa. (N=66). Muestra: M-01. Ingresó 0.45 m."
+W-SD-AD-01,M2,3,3.45,21,,,0,30.6,69.4,25,24,1,ML,"Depósito Marino Limo arenoso (ML), pardo a amarillento, ligeramente húmedo, no plástico, con presencia de óxidos de hierro. Compacidad: muy densa (N=81). Muestra: M-02. Ingresó 0.45 m."
+W-SD-AD-01,M3,4.5,4.8,10,,,1.4,56.1,42.5,N.P.,N.P.,N.P.,SM,"Depósito Marino Arena limosa (SM), pardo amarillento, ligeramente húmedo, no plástico, con óxidos de hierro. Compacidad: muy densa. Rechazo (N=R). Muestra: M-03. Ingresó 0.30 m. Fin de exploración por alta resistencia al hincado."
